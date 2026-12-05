@@ -13,10 +13,8 @@ for(const [w,h,tag] of [[1440,900,'desktop'],[390,844,'mobile']]){
  ok(await p.textContent('[data-cart-count]')==='4', tag+': cart persists across pages (4 items)');
  ok(await p.textContent('[data-cart-subtotal]')==='$62.96', tag+': subtotal $62.96 (3 sauces + Trio)');
  ok((await p.textContent('.pcard .price'))==='$10.99', tag+': shop shows prices');
- await p.click('[data-heat-filter="1"]'); const vis=await p.$$eval('[data-product]',els=>els.filter(e=>!e.hidden).length);
- ok(vis===1, tag+': heat filter Medium shows 1 sauce');
- await p.click('[data-clear-filters]'); ok(await p.$$eval('[data-product]',els=>els.filter(e=>!e.hidden).length)===3, tag+': clear filters');
- await p.selectOption('[data-sort]','heat-asc'); const first=await p.$eval('[data-grid] [data-product]',e=>e.getAttribute('data-name')); ok(first==='Chanah', tag+': sort mild to hot');
+ ok(await p.$$eval('[data-product]',e=>e.length)===3 && !(await p.$('[data-heat-filter],[data-sort]')), tag+': shop shows 3 sauces with no filter UI');
+ ok(await p.$$eval('[data-product] .peps',e=>e.length)===3, tag+': heat indicators on every card');
  await p.click('[data-cart-open]'); await p.waitForTimeout(300);
  ok(await p.$$eval('.cart-item',e=>e.length)===3, tag+': drawer lists 3 lines');
  await p.click('.cart-item .qty button[aria-label="Increase"]'); ok(await p.textContent('[data-cart-count]')==='5', tag+': increase in drawer');
@@ -24,7 +22,8 @@ for(const [w,h,tag] of [[1440,900,'desktop'],[390,844,'mobile']]){
  ok(/Thank you/.test(await p.textContent('[data-order-form] [data-form-msg]')), tag+': order request success message');
  ok(posted && /form-name=order-request/.test(posted) && /items=/.test(posted) && /Dior/.test(decodeURIComponent(posted)), tag+': order payload includes items');
  await p.keyboard.press('Escape');
- await p.goto(B); await p.click('[data-search-open]'); await p.fill('[data-search-input]','garlic'); ok((await p.$$eval('[data-search-results] a',e=>e.map(x=>x.textContent))).join().includes('Salma'), tag+': search finds Salma by garlic');
+ await p.goto(B); ok(await p.isVisible('#trio [data-add="trio"]'), tag+': Trio Pack buy button on home');
+ await p.click('[data-search-open]'); await p.fill('[data-search-input]','garlic'); ok((await p.$$eval('[data-search-results] a',e=>e.map(x=>x.textContent))).join().includes('Salma'), tag+': search finds Salma by garlic');
  await p.keyboard.press('Escape');
  if(tag==='mobile'){ await p.click('[data-menu]'); ok(await p.isVisible('#mnav'), 'mobile: menu opens'); }
  await p.goto(B+'contact/'); await p.fill('#c-name','A'); await p.fill('#c-email','a@example.com'); await p.fill('#c-msg','Hi'); await p.click('[data-contact-form] [type=submit]'); await p.waitForTimeout(400);

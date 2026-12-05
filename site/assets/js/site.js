@@ -131,47 +131,7 @@
   });
   wire($('[data-contact-form]'), function (msg) { msg.textContent = 'Thank you! Your message was sent. We will reply by email.'; });
 
-  /* shop filters */
-  var grid = $('[data-grid]');
-  if (grid) {
-    var heat = 'all';
-    function apply() {
-      var fams = $$('[data-family-filter]:checked').map(function (c) { return c.value; });
-      var shown = 0;
-      $$('[data-product]', grid).forEach(function (card) {
-        var ok = (heat === 'all' || card.getAttribute('data-heat') === heat) && (!fams.length || fams.indexOf(card.getAttribute('data-family')) > -1);
-        card.hidden = !ok; if (ok) shown++;
-      });
-      $('[data-count]').textContent = shown + (shown === 1 ? ' sauce' : ' sauces');
-      $('[data-none]').hidden = shown > 0;
-    }
-    $$('[data-heat-filter]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        heat = b.getAttribute('data-heat-filter');
-        $$('[data-heat-filter]').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-        apply();
-      });
-    });
-    $$('[data-family-filter]').forEach(function (c) { c.addEventListener('change', apply); });
-    $('[data-clear-filters]').addEventListener('click', function () {
-      $$('[data-family-filter]').forEach(function (c) { c.checked = false; });
-      $('[data-heat-filter="all"]').click();
-    });
-    $('[data-sort]').addEventListener('change', function (ev) {
-      var cards = $$('[data-product]', grid), v = ev.target.value;
-      var order = ['diors-classic', 'salma', 'chanah'];
-      cards.sort(function (a, b) {
-        var ha = +a.getAttribute('data-heat'), hb = +b.getAttribute('data-heat');
-        if (v === 'heat-asc') return ha - hb;
-        if (v === 'heat-desc') return hb - ha;
-        if (v === 'name') return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
-        return 0;
-      });
-      if (v === 'featured') cards.sort(function (a, b) { return order.indexOf(slugOf(a)) - order.indexOf(slugOf(b)); });
-      cards.forEach(function (c) { grid.appendChild(c); });
-    });
-    function slugOf(card) { return card.querySelector('[data-add]').getAttribute('data-add'); }
-  }
+
 
   /* search */
   var searchEl = $('[data-search]'), sInput = $('[data-search-input]'), sResults = $('[data-search-results]');

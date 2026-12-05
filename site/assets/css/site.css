@@ -480,3 +480,29 @@ h1, h2, h3 { line-height: 1.15; }
 .pair__photo { width: calc(100% + 48px); margin: -24px -24px 16px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r) var(--r) 0 0; display: block; }
 .pair:has(.pair__photo) { overflow: hidden; }
 @media (max-width: 860px) { .rtile--photo { min-height: 200px; padding: 0 14px 14px; } .pair__photo { width: calc(100% + 48px); } }
+
+/* ---- final refinement ---- */
+/* hero: larger, crisper bottles */
+.hero__bottles { width: min(100%, 560px); filter: drop-shadow(0 30px 34px rgba(0, 0, 0, .6)) contrast(1.04) saturate(1.06); }
+.hero__in { grid-template-columns: 1fr 1.2fr; min-height: 540px; }
+@media (max-width: 800px) { .hero__in { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) {
+  .hero__in { grid-template-columns: 1fr; padding-block: 26px 10px; gap: 4px; }
+  .hero__title { font-size: 2.5rem; }
+  .hero__sub { max-width: none; }
+  .hero__art { margin-top: 8px; }
+  .hero__bottles { width: 92%; }
+  .hacc-row { height: 54px; } .board { height: 50px; }
+}
+/* flavor cards: room for the bottle that rises above each card */
+@media (max-width: 900px) { .flavs, .flavs--two { gap: 84px; padding-top: 70px; } }
+/* recipe photo cards: stronger legibility */
+.rtile--photo::before { background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(15,8,6,.55) 55%, rgba(15,8,6,.92) 100%); }
+.rtile--photo .rtile__title { font-size: 1.2rem; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.rtile--photo .rtile__with { color: #FFD27A; opacity: 1; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+/* shop: simple 3-up grid */
+.pgrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 980px) { .pgrid--3 { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } }
+.story-band__photo--food { margin: 0; position: relative; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3; }
+.story-band__photo--food img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-band__photo--food figcaption { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: .75rem; padding: 3px 9px; border-radius: 99px; }

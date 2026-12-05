@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=b1446637">
+<link rel="stylesheet" href="assets/css/site.css?v=f86335f3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -83,13 +83,31 @@
   <span class="flav__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a></div></div>
 </section>
+<section class="trio" id="trio" aria-labelledby="trio-h">
+  <div class="wrap">
+    <div class="trio__card">
+      <div class="trio__copy">
+        <h2 id="trio-h" class="trio__title">The Kaani Trio Pack</h2>
+        <p>Experience the full flavor journey: Dior's Classic, Salma and Chanah in one bundle.</p>
+        <ul class="trio__feats">
+          <li><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8Z"/></svg><span>Three signature flavors</span></li>
+          <li><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14Z"/><path d="M5 19 14 10"/></svg><span>Handcrafted quality</span></li>
+          <li><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg><span>Perfect gift or pantry essential</span></li>
+        </ul>
+      </div>
+      <div class="trio__art"><img src="assets/img/bottles-trio.webp" alt="The three Kaani sauces together" class="" width="728" height="821" loading="lazy" decoding="async"></div>
+      <div class="trio__buy"><span class="trio__badge"><small>Bundle &amp; save</small><b>$29.99</b><small>($32.97 value)</small></span>
+        <button class="btn btn--gold" type="button" data-add="trio">Add Trio Pack to cart<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</section>
 <section class="story-band" aria-labelledby="story-h">
   <div class="wrap story-band__in">
     <div class="story-band__logo"><img src="assets/img/kaani-logo-red.png" alt="Kaani by Dior&#x27;s Homemade" class="" width="560" height="697" loading="lazy" decoding="async"></div>
     <div class="story-band__copy"><h2 id="story-h" class="script-h">Our Story</h2>
       <p>Kaani by Dior&#x27;s Homemade was born from a love of real flavor, home-style cooking and the belief that great food brings people together. Our sauces are handcrafted in small batches with quality ingredients and bold, balanced heat, made to turn everyday meals into something special.</p>
       <a class="text-link" href="story/">Learn more<svg class="ico " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="story-band__photo story-band__photo--studio"><span class="board board--s" aria-hidden="true"></span><img src="assets/img/bottles-trio.webp" alt="The three Kaani sauce bottles: Dior&#x27;s Classic, Salma and Chanah" class="story-band__bottles" width="728" height="821" loading="lazy" decoding="async"></div>
+    <figure class="story-band__photo story-band__photo--food"><img src="assets/img/photos/wings-800.webp" srcset="assets/img/photos/wings-800.webp 800w, assets/img/photos/wings.webp 1600w" sizes="(max-width: 860px) 50vw, 400px" alt="Spicy wings, serving suggestion" class="" loading="lazy" decoding="async"><figcaption>Serving suggestion</figcaption></figure>
   </div>
 </section>
 <section class="sec sec--paper" aria-labelledby="rec-h">
@@ -183,6 +201,6 @@
 </div>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 <script>window.KAANI = { base: "", products: [{"slug": "diors-classic", "name": "Dior's Classic", "tagline": "Zesty ginger fiery heat", "heat": 3, "heat_label": "Very hot", "family": "Ginger", "img_card": "bottle-diors-classic-trio.webp", "line": "kaani", "price": 10.99}, {"slug": "salma", "name": "Salma", "tagline": "Aromatic garlic heat punch", "heat": 2, "heat_label": "Hot", "family": "Garlic", "img_card": "bottle-salma.webp", "line": "kaani", "price": 10.99}, {"slug": "chanah", "name": "Chanah", "tagline": "Tangy Dijon habanero kick", "heat": 1, "heat_label": "Medium", "family": "Habanero", "img_card": "bottle-chanah.webp", "line": "kaani", "price": 10.99}, {"slug": "trio", "name": "Kaani Trio Pack", "tagline": "Dior's Classic, Salma and Chanah", "heat": 0, "heat_label": "All three", "family": "Bundle", "img_card": "bottles-trio.webp", "line": "kaani", "price": 29.99}] };</script>
-<script src="assets/js/site.js?v=cd55dac7" defer></script>
+<script src="assets/js/site.js?v=c9f11218" defer></script>
 </body>
 </html>

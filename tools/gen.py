@@ -398,13 +398,14 @@ def build_home():
   <div class="wrap">{heading('Our Signature Flavors').replace('<h2 class="sec-title">', '<h2 id="flav-h" class="sec-title">')}
     <div class="flavs">{flav}</div></div>
 </section>
+{trio_band()}
 <section class="story-band" aria-labelledby="story-h">
   <div class="wrap story-band__in">
     <div class="story-band__logo">{img('kaani-logo-red.png', "Kaani by Dior's Homemade", '', *bottle_dims('kaani-logo-red.png'))}</div>
     <div class="story-band__copy"><h2 id="story-h" class="script-h">Our Story</h2>
       <p>{e(STORY_SHORT)}</p>
       <a class="text-link" href="{rel('story/')}">Learn more{icon('arrow', 16)}</a></div>
-    <div class="story-band__photo story-band__photo--studio"><span class="board board--s" aria-hidden="true"></span>{img('bottles-trio.webp', "The three Kaani sauce bottles: Dior's Classic, Salma and Chanah", 'story-band__bottles', *bottle_dims('bottles-trio.webp'))}</div>
+    {('<figure class="story-band__photo story-band__photo--food">' + food_photo('wings', 'Spicy wings, serving suggestion', '') + '<figcaption>Serving suggestion</figcaption></figure>') if photo('wings') else '<div class="story-band__photo story-band__photo--studio"><span class="board board--s" aria-hidden="true"></span>' + img('bottles-trio.webp', "The three Kaani sauce bottles", 'story-band__bottles', *bottle_dims('bottles-trio.webp')) + '</div>'}
   </div>
 </section>
 <section class="sec sec--paper" aria-labelledby="rec-h">
@@ -422,24 +423,10 @@ def build_home():
 def build_shop():
     ctx.depth = 1
     cards = ''.join(product_card(p) for p in PRODUCTS)
-    heats = [('all', 'All sauces', 0), ('1', 'Medium', 1), ('2', 'Hot', 2), ('3', 'Very hot', 3)]
-    chips = ''.join(f'<button class="chip{" is-on" if k == "all" else ""}" type="button" data-heat-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{peppers(n) if n else ""}{e(t)}</button>' for k, t, n in heats)
-    fams = ''.join(f'<label class="check"><input type="checkbox" value="{e(f)}" data-family-filter> {e(f)} <span class="muted">(1)</span></label>' for f in ['Ginger', 'Garlic', 'Habanero'])
-    body = f'''{hero('Shop the <em>Collection</em>', "Discover Kaani's handcrafted sauces: bold flavors, real ingredients and the right heat for every palate.", 'Explore all flavors', '#sauces')}
+    body = f'''{hero('Shop the <em>Collection</em>', "Three handcrafted sauces, three levels of heat. Pick your favorite or try them all with the Trio Pack.", 'See the sauces', '#sauces')}
 <section class="sec sec--cream" id="sauces" aria-labelledby="shop-h">
   <div class="wrap">{heading('Our Signature Sauces').replace('<h2 class="sec-title">', '<h2 id="shop-h" class="sec-title">')}
-    <div class="shop">
-      <aside class="filters" aria-label="Filter sauces">
-        <h3 class="filters__h">Flavor family</h3>{fams}
-        <button class="btn btn--outline-red btn--sm" type="button" data-clear-filters>Clear filters</button>
-      </aside>
-      <div>
-        <div class="shop__bar"><p class="muted" data-count>3 sauces</p><div class="chips" role="group" aria-label="Heat level">{chips}</div>
-          <label class="sort"><span>Sort by</span><select data-sort><option value="featured">Featured</option><option value="heat-asc">Heat: mild to hot</option><option value="heat-desc">Heat: hot to mild</option><option value="name">Name</option></select></label></div>
-        <div class="pgrid" data-grid>{cards}</div>
-        <p class="muted center" data-none hidden>No sauces match those filters.</p>
-      </div>
-    </div>
+    <div class="pgrid pgrid--3" data-grid>{cards}</div>
   </div>
 </section>
 {trio_band()}'''
