@@ -62,6 +62,14 @@
   }
 
   var orderDone = false;
+  function shipping() {
+    var f = $('[data-order-form]'); if (!f) return { cost: 0, label: '' };
+    var del = f.querySelector('[name=delivery]:checked') || f.querySelector('[name=delivery]');
+    if (del && del.value === 'Pickup') return { cost: 0, label: 'pickup' };
+    var sel = $('[data-country]'), opt = sel && sel.options[sel.selectedIndex];
+    var zone = opt ? opt.getAttribute('data-zone') : 'US';
+    return { cost: (K.ship || {})[zone] || 0, label: zone === 'US' ? 'U.S. flat rate' : 'Canada & Europe flat rate' };
+  }
   function render() {
     var c = cart(), n = c.reduce(function (a, i) { return a + i.qty; }, 0);
     $$('[data-cart-count]').forEach(function (el) { el.textContent = n; el.hidden = n === 0; });
@@ -88,6 +96,12 @@
     });
     var sub = c.reduce(function (a, i) { var p = bySlug[i.slug]; return a + (p && p.price ? p.price * i.qty : 0); }, 0);
     $$('[data-cart-subtotal]').forEach(function (el) { el.textContent = money(sub); });
+    var ship = shipping(); var total = sub + ship.cost;
+    $$('[data-cart-shipping]').forEach(function (el) { el.textContent = money(ship.cost); });
+    $$('[data-ship-label]').forEach(function (el) { el.textContent = ship.label ? '(' + ship.label + ')' : ''; });
+    $$('[data-cart-total]').forEach(function (el) { el.textContent = money(total); });
+    var shEl = $('[data-order-shipping]'); if (shEl) shEl.value = money(ship.cost) + (ship.label ? ' (' + ship.label + ')' : '');
+    var toEl = $('[data-order-total]'); if (toEl) toEl.value = money(total);
     var empty = c.length === 0;
     if (!empty) { orderDone = false; $('[data-order-done]').hidden = true; }
     $('[data-cart-empty]').hidden = !empty || orderDone; $('[data-cart-note]').hidden = empty; $('[data-order-form]').hidden = empty;
@@ -126,7 +140,7 @@
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(form) })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
-          var data = new FormData(form); msg.classList.add('is-ok'); onOk(msg, data); form.reset(); syncDelivery && syncDelivery();
+          var data = new FormData(form); msg.classList.add('is-ok'); onOk(msg, data); form.reset(); syncDelivery();
         })
         .catch(function () { msg.classList.add('is-err'); msg.textContent = 'Sorry, that did not go through. Please email ' + (form.name === 'order-request' ? 'orders@diorshomemade.com' : 'dior@diorshomemade.com') + '.'; })
         .then(function () { btn.disabled = false; });
@@ -138,16 +152,28 @@
     var ship = (f.querySelector('[data-delivery]:checked') || {}).value !== 'Pickup';
     $('[data-addr]').hidden = !ship; $('[data-pickup-note]').hidden = ship;
     $$('[data-addr-req]').forEach(function (el) { el.required = ship; el.disabled = !ship; });
+    var sel = $('[data-country]'); var c = sel ? sel.value : 'US', us = c === 'US';
+    $('[data-us-only]').hidden = !us; $('[data-intl-only]').hidden = us;
+    var st = $('[data-us-req]'); st.required = ship && us; st.disabled = !ship || !us;
+    var rg = $('#o-region'); rg.required = ship && c === 'CA'; $('[data-region-opt]').hidden = c === 'CA';
+    var z = $('[data-zip]'); $('[data-zip-label]').textContent = us ? 'ZIP code' : 'Postal code';
+    if (us) { z.setAttribute('pattern', '[0-9]{5}(-[0-9]{4})?'); z.setAttribute('inputmode', 'numeric'); }
+    else { z.removeAttribute('pattern'); z.removeAttribute('inputmode'); }
+    if (typeof render === 'function') render();
   }
+  var cSel = $('[data-country]'); if (cSel) cSel.addEventListener('change', syncDelivery);
   $$('[data-delivery]').forEach(function (r) { r.addEventListener('change', syncDelivery); });
   syncDelivery();
   wire($('[data-order-form]'), function (msg, data) {
     var lines = cart().map(function (i) { var p = bySlug[i.slug]; return p ? '<li><span>' + i.qty + ' × ' + esc(p.name) + '</span><span>' + money(p.price * i.qty) + '</span></li>' : ''; }).join('');
-    var where = data.get('delivery') === 'Pickup' ? 'Local pickup' : 'Ship to ' + esc([data.get('address_street'), data.get('address_unit'), data.get('address_city'), data.get('address_state') + ' ' + data.get('address_zip')].filter(Boolean).join(', '));
+    var cs = $('[data-country]'), cname = cs ? cs.options[cs.selectedIndex].text : '';
+    var where = data.get('delivery') === 'Pickup' ? 'Local pickup' : 'Ship to ' + esc([data.get('address_street'), data.get('address_unit'), data.get('address_city'), ((data.get('address_state') || data.get('address_region') || '') + ' ' + data.get('address_zip')).trim(), cname].filter(Boolean).join(', '));
     var done = $('[data-order-done]'); msg.textContent = '';
     done.innerHTML = '<h3>Order request sent</h3><p><strong>Thank you, ' + esc(data.get('name')) + '! Your order request was sent.</strong></p>' +
-      '<ul class="confirm__list">' + lines + '<li class="confirm__sub"><span>Subtotal</span><span>' + esc(data.get('subtotal')) + '</span></li></ul>' +
-      '<p>' + where + '</p><p>Dior will email <b>' + esc(data.get('email')) + '</b> with the final total' + (data.get('delivery') === 'Pickup' ? ', pickup details' : ' including shipping') + ' and how to pay. Nothing has been charged.</p>' +
+      '<ul class="confirm__list">' + lines + '<li><span>Subtotal</span><span>' + esc(data.get('subtotal')) + '</span></li>' +
+      '<li><span>Shipping</span><span>' + esc((data.get('shipping') || '').replace(/ \(.*\)/, '')) + '</span></li>' +
+      '<li class="confirm__sub"><span>Total</span><span>' + esc(data.get('total')) + '</span></li></ul>' +
+      '<p>' + where + '</p><p>Dior will email <b>' + esc(data.get('email')) + '</b> to confirm your order' + (data.get('delivery') === 'Pickup' ? ' and pickup details' : '') + ' and how to pay. Nothing has been charged.</p>' +
       '<a class="btn btn--red" href="' + K.base + 'shop/">Continue shopping</a>';
     store(false, []); orderDone = true; render(); done.hidden = false; done.focus();
   });

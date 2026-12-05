@@ -17,6 +17,14 @@ import os
 BASE_URL = os.environ.get('KAANI_URL', 'https://kaanidemo.netlify.app').rstrip('/')
 # Demo stays hidden from search engines. Set KAANI_LAUNCH=1 (and BASE_URL) at launch.
 LAUNCH = os.environ.get('KAANI_LAUNCH') == '1'
+# Shipping (confirmed by Dior, Dec 2026): flat rate per order.
+SHIP_RATES = {'US': 14.00, 'INTL': 35.00}
+PICKUP = False   # Dior is not sure about local pickup yet; set True to offer it again.
+COUNTRIES = [('US', 'United States', 'US'), ('CA', 'Canada', 'INTL')] + [(c, n, 'INTL') for c, n in [
+    ('AT', 'Austria'), ('BE', 'Belgium'), ('HR', 'Croatia'), ('CZ', 'Czechia'), ('DK', 'Denmark'), ('FI', 'Finland'), ('FR', 'France'),
+    ('DE', 'Germany'), ('GR', 'Greece'), ('HU', 'Hungary'), ('IE', 'Ireland'), ('IT', 'Italy'), ('LU', 'Luxembourg'), ('NL', 'Netherlands'),
+    ('NO', 'Norway'), ('PL', 'Poland'), ('PT', 'Portugal'), ('RO', 'Romania'), ('ES', 'Spain'), ('SE', 'Sweden'), ('CH', 'Switzerland'),
+    ('GB', 'United Kingdom')]]
 US_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
 
 BRAND = {
@@ -228,6 +236,11 @@ def footer():
 
 def drawers():
     STATE_OPTS = ''.join(f'<option>{st}</option>' for st in US_STATES)
+    COUNTRY_OPTS = ''.join(f'<option value="{c}" data-zone="{z}">{e(n)}</option>' for c, n, z in COUNTRIES)
+    DELIVERY = ('''<fieldset class="field"><legend>Delivery</legend>
+        <label class="radio"><input type="radio" name="delivery" value="Shipping" checked data-delivery> Ship to me</label>
+        <label class="radio"><input type="radio" name="delivery" value="Pickup" data-delivery> Local pickup</label></fieldset>''' if PICKUP
+        else '<input type="hidden" name="delivery" value="Shipping">')
     return f'''<div class="scrim" data-scrim hidden></div>
 <aside class="drawer" id="cart" aria-label="Your cart" aria-hidden="true" data-cart>
   <div class="drawer__head"><h2 class="drawer__title">Your cart</h2><button class="icon-btn" type="button" aria-label="Close cart" data-cart-close>{icon('close', 24)}</button></div>
@@ -236,29 +249,34 @@ def drawers():
     <div data-cart-empty><p class="muted">Your cart is empty.</p>{btn('Shop the sauces', rel('shop/'), 'red')}</div>
     <ul class="cart-list" data-cart-list></ul>
     <div class="cart-note" data-cart-note hidden>
-      <p class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></p>
-      <p>No payment is taken now. Dior reviews your request and emails you the final total, including shipping if you choose delivery, with how to pay.</p>
+      <dl class="cart-sum">
+        <div><dt>Subtotal</dt><dd data-cart-subtotal>$0.00</dd></div>
+        <div><dt>Shipping <span class="muted" data-ship-label></span></dt><dd data-cart-shipping>$0.00</dd></div>
+        <div class="cart-sum__total"><dt>Total</dt><dd data-cart-total>$0.00</dd></div>
+      </dl>
+      <p>Flat-rate shipping: {money(SHIP_RATES['US'])} in the U.S., {money(SHIP_RATES['INTL'])} to Canada and Europe. No payment is taken now: Dior confirms your order by email with how to pay.</p>
     </div>
     <form class="order-form" name="order-request" method="POST" data-netlify="true" netlify-honeypot="company_website" data-order-form hidden>
       <input type="hidden" name="form-name" value="order-request">
       <input type="hidden" name="items" data-order-items>
       <input type="hidden" name="subtotal" data-order-subtotal>
+      <input type="hidden" name="shipping" data-order-shipping>
+      <input type="hidden" name="total" data-order-total>
       <p class="hp"><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
       <div class="field"><label for="o-name">Full name</label><input id="o-name" name="name" required autocomplete="name"></div>
       <div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
       <div class="field"><label for="o-phone">Phone <span class="opt">optional</span></label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
-      <fieldset class="field"><legend>Delivery</legend>
-        <label class="radio"><input type="radio" name="delivery" value="Shipping" checked data-delivery> Ship to me</label>
-        <label class="radio"><input type="radio" name="delivery" value="Pickup" data-delivery> Local pickup</label></fieldset>
+      {DELIVERY}
       <fieldset class="field addr" data-addr><legend>Shipping address</legend>
+        <div class="field"><label for="o-country">Country</label><select id="o-country" name="address_country" autocomplete="country" required data-addr-req data-country>{COUNTRY_OPTS}</select></div>
         <div class="field"><label for="o-street">Street address</label><input id="o-street" name="address_street" autocomplete="address-line1" required data-addr-req></div>
         <div class="field"><label for="o-apt">Apt, suite, unit <span class="opt">optional</span></label><input id="o-apt" name="address_unit" autocomplete="address-line2"></div>
         <div class="field"><label for="o-city">City</label><input id="o-city" name="address_city" autocomplete="address-level2" required data-addr-req></div>
         <div class="addr__row">
-          <div class="field"><label for="o-state">State</label><select id="o-state" name="address_state" autocomplete="address-level1" required data-addr-req><option value="">Select</option>{STATE_OPTS}</select></div>
-          <div class="field"><label for="o-zip">ZIP code</label><input id="o-zip" name="address_zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{{5}}(-[0-9]{{4}})?" maxlength="10" required data-addr-req></div>
+          <div class="field" data-us-only><label for="o-state">State</label><select id="o-state" name="address_state" autocomplete="address-level1" required data-addr-req data-us-req><option value="">Select</option>{STATE_OPTS}</select></div>
+          <div class="field" data-intl-only hidden><label for="o-region">Province / region <span class="opt" data-region-opt>optional</span></label><input id="o-region" name="address_region" autocomplete="address-level1"></div>
+          <div class="field"><label for="o-zip" data-zip-label>ZIP code</label><input id="o-zip" name="address_zip" autocomplete="postal-code" maxlength="12" required data-addr-req data-zip></div>
         </div>
-        <p class="addr__note">Shipping is not charged now. Dior confirms the shipping cost by email before you pay.</p>
       </fieldset>
       <p class="addr__note" data-pickup-note hidden>Dior will email you the pickup location and a time that works.</p>
       <div class="field"><label for="o-note">Note <span class="opt">optional</span></label><textarea id="o-note" name="note" rows="3" placeholder="Gift note, delivery instructions or questions"></textarea></div>
@@ -311,7 +329,7 @@ def page(path, title, desc, body, active=None, schema=''):
 </main>
 {footer()}
 {drawers()}
-<script>window.KAANI = {{ base: "{rel()}", products: {data} }};</script>
+<script>window.KAANI = {{ base: "{rel()}", products: {data}, ship: {json.dumps(SHIP_RATES)} }};</script>
 <script src="{rel('assets/js/site.js')}?v={js}" defer></script>
 </body>
 </html>'''
@@ -485,6 +503,7 @@ def build_product(p):
     <div class="phero__heat">{peppers(p['heat'])}<span class="pill pill--red">{e(p['heat_label'])}</span></div>
     <p class="phero__desc">{e(p['desc'])}</p>
     <div class="phero__price"><span class="price price--big">{money(p['price'])}</span><span class="muted">Net Wt. 5.2 oz (155 g)</span></div>
+    <p class="phero__ship">Flat-rate shipping: {money(SHIP_RATES['US'])} U.S. · {money(SHIP_RATES['INTL'])} Canada &amp; Europe</p>
     <div class="buy">
       <div class="qty" data-qty><button type="button" aria-label="Decrease quantity" data-qty-dec>−</button><input type="number" min="1" max="24" value="1" aria-label="Quantity" data-qty-input><button type="button" aria-label="Increase quantity" data-qty-inc>+</button></div>
       <button class="btn btn--gold btn--lg" type="button" data-add="{p['slug']}" data-with-qty>{icon('cart', 20)}Add to cart</button>

@@ -69,13 +69,22 @@ for(const [w,h,tag] of [[390,844,'mobile'],[820,1180,'tablet'],[1440,900,'deskto
  ok(d.get('address_street')==='123 Main St'&&d.get('address_state')==='OH'&&d.get('address_zip')==='43215'&&d.get('delivery')==='Shipping',`${tag}: payload address`);
  ok(await p.isVisible('[data-order-done]') && /Order request sent/.test(await p.textContent('[data-order-done]')) && /Columbus/.test(await p.textContent('[data-order-done]')),`${tag}: confirmation with summary + address`);
  ok(await p.isHidden('[data-cart-count]'),`${tag}: cart cleared after order`);
- // pickup flow, no address
+ ok(await p.textContent('[data-order-done]').then(t=>/Total\$82\.95/.test(t.replace(/\s/g,''))),`${tag}: confirmation total 68.95 + 14 = $82.95`);
+ ok(d.get('shipping').startsWith('$14.00')&&d.get('total')==='$82.95'&&d.get('address_country')==='US',`${tag}: payload US shipping + total`);
+ // international: Canada $35, province required, no ZIP pattern
  await p.keyboard.press('Escape'); await p.goto(B+'shop/salma/'); await p.click('[data-add="salma"][data-with-qty]'); await p.click('[data-cart-open]'); await p.waitForTimeout(300);
  ok(await p.isHidden('[data-order-done]'),`${tag}: new cart hides old confirmation`);
- await p.check('input[value=Pickup]'); ok(await p.isHidden('#o-street') && await p.isVisible('[data-pickup-note]'),`${tag}: pickup hides address`);
- await p.fill('#o-name','Pick Up'); await p.fill('#o-email','p@example.com'); await p.click('[data-order-form] [type=submit]'); await p.waitForTimeout(600);
- const d2=posts[1]||new URLSearchParams(); ok(d2.get('delivery')==='Pickup'&&!d2.get('address_street')&&/1 x Salma/.test(d2.get('items')),`${tag}: pickup payload`);
- ok(/Local pickup/.test(await p.textContent('[data-order-done]')),`${tag}: pickup confirmation`);
+ ok(await p.$('input[value=Pickup]')===null,`${tag}: pickup not offered`);
+ ok(await p.textContent('[data-cart-shipping]')==='$14.00'&&await p.textContent('[data-cart-total]')==='$24.99',`${tag}: US shipping shown before checkout`);
+ await p.selectOption('#o-country','CA'); ok(await p.textContent('[data-cart-shipping]')==='$35.00'&&await p.textContent('[data-cart-total]')==='$45.99',`${tag}: Canada $35 updates total`);
+ ok(await p.isHidden('#o-state')&&await p.isVisible('#o-region'),`${tag}: province field for Canada`);
+ await p.fill('#o-name','Can Buyer'); await p.fill('#o-email','c@example.com'); await p.fill('#o-street','1 Rue Test'); await p.fill('#o-city','Montreal'); await p.fill('#o-zip','H2X 1Y4');
+ await p.click('[data-order-form] [type=submit]'); await p.waitForTimeout(200); ok(posts.length===1,`${tag}: Canada needs province`);
+ await p.fill('#o-region','QC'); await p.click('[data-order-form] [type=submit]'); await p.waitForTimeout(600);
+ const d2=posts[1]||new URLSearchParams(); ok(d2.get('address_country')==='CA'&&d2.get('address_zip')==='H2X 1Y4'&&d2.get('total')==='$45.99'&&!d2.get('address_state'),`${tag}: Canada payload (${d2.get('total')})`);
+ ok(/Canada/.test(await p.textContent('[data-order-done]')),`${tag}: Canada confirmation`);
+ await p.keyboard.press('Escape'); await p.goto(B+'shop/'); await p.click('[data-add="chanah"]'); await p.click('[data-cart-open]'); await p.waitForTimeout(200);
+ await p.selectOption('#o-country','FR'); ok(await p.textContent('[data-cart-total]')==='$45.99' && /optional/.test(await p.textContent('label[for=o-region]')),`${tag}: France $35, region optional`);
  // contact form + search
  await p.keyboard.press('Escape'); await p.goto(B+'contact/'); await p.fill('#c-name','A'); await p.fill('#c-email','a@example.com'); await p.fill('#c-msg','Hello'); await p.click('[data-contact-form] [type=submit]'); await p.waitForTimeout(400);
  ok(/Thank you/.test(await p.textContent('[data-contact-form] [data-form-msg]')) && posts[2] && posts[2].get('form-name')==='contact',`${tag}: contact form`);

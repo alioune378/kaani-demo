@@ -553,3 +553,12 @@ h1, h2, h3 { line-height: 1.15; }
 .story-band__copy p { line-height: 1.7; }
 .story__copy .lead { font-family: var(--sans); font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.65; color: #2A1D18; border-left: 3px solid var(--mustard); padding-left: 18px; }
 .confirm .btn { margin-top: 14px; }
+/* order summary with shipping */
+.cart-sum { margin: 0 0 12px; display: grid; gap: 6px; }
+.cart-sum > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cart-sum dt, .cart-sum dd { margin: 0; }
+.cart-sum dt .muted { font-size: .82rem; }
+.cart-sum__total { border-top: 1px solid #F0D7A3; padding-top: 8px; margin-top: 2px; }
+.cart-sum__total dt { font-weight: 900; }
+.cart-sum__total dd { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 1.4rem; color: var(--red); }
+.phero__ship { margin: -12px 0 20px; font-size: .92rem; color: var(--muted); }

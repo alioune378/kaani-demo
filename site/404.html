@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=609ae797">
+<link rel="stylesheet" href="/assets/css/site.css?v=eb57f4b8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,29 +61,34 @@
     <div data-cart-empty><p class="muted">Your cart is empty.</p><a class="btn btn--red" href="/shop/">Shop the sauces<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <ul class="cart-list" data-cart-list></ul>
     <div class="cart-note" data-cart-note hidden>
-      <p class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></p>
-      <p>No payment is taken now. Dior reviews your request and emails you the final total, including shipping if you choose delivery, with how to pay.</p>
+      <dl class="cart-sum">
+        <div><dt>Subtotal</dt><dd data-cart-subtotal>$0.00</dd></div>
+        <div><dt>Shipping <span class="muted" data-ship-label></span></dt><dd data-cart-shipping>$0.00</dd></div>
+        <div class="cart-sum__total"><dt>Total</dt><dd data-cart-total>$0.00</dd></div>
+      </dl>
+      <p>Flat-rate shipping: $14.00 in the U.S., $35.00 to Canada and Europe. No payment is taken now: Dior confirms your order by email with how to pay.</p>
     </div>
     <form class="order-form" name="order-request" method="POST" data-netlify="true" netlify-honeypot="company_website" data-order-form hidden>
       <input type="hidden" name="form-name" value="order-request">
       <input type="hidden" name="items" data-order-items>
       <input type="hidden" name="subtotal" data-order-subtotal>
+      <input type="hidden" name="shipping" data-order-shipping>
+      <input type="hidden" name="total" data-order-total>
       <p class="hp"><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
       <div class="field"><label for="o-name">Full name</label><input id="o-name" name="name" required autocomplete="name"></div>
       <div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
       <div class="field"><label for="o-phone">Phone <span class="opt">optional</span></label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
-      <fieldset class="field"><legend>Delivery</legend>
-        <label class="radio"><input type="radio" name="delivery" value="Shipping" checked data-delivery> Ship to me</label>
-        <label class="radio"><input type="radio" name="delivery" value="Pickup" data-delivery> Local pickup</label></fieldset>
+      <input type="hidden" name="delivery" value="Shipping">
       <fieldset class="field addr" data-addr><legend>Shipping address</legend>
+        <div class="field"><label for="o-country">Country</label><select id="o-country" name="address_country" autocomplete="country" required data-addr-req data-country><option value="US" data-zone="US">United States</option><option value="CA" data-zone="INTL">Canada</option><option value="AT" data-zone="INTL">Austria</option><option value="BE" data-zone="INTL">Belgium</option><option value="HR" data-zone="INTL">Croatia</option><option value="CZ" data-zone="INTL">Czechia</option><option value="DK" data-zone="INTL">Denmark</option><option value="FI" data-zone="INTL">Finland</option><option value="FR" data-zone="INTL">France</option><option value="DE" data-zone="INTL">Germany</option><option value="GR" data-zone="INTL">Greece</option><option value="HU" data-zone="INTL">Hungary</option><option value="IE" data-zone="INTL">Ireland</option><option value="IT" data-zone="INTL">Italy</option><option value="LU" data-zone="INTL">Luxembourg</option><option value="NL" data-zone="INTL">Netherlands</option><option value="NO" data-zone="INTL">Norway</option><option value="PL" data-zone="INTL">Poland</option><option value="PT" data-zone="INTL">Portugal</option><option value="RO" data-zone="INTL">Romania</option><option value="ES" data-zone="INTL">Spain</option><option value="SE" data-zone="INTL">Sweden</option><option value="CH" data-zone="INTL">Switzerland</option><option value="GB" data-zone="INTL">United Kingdom</option></select></div>
         <div class="field"><label for="o-street">Street address</label><input id="o-street" name="address_street" autocomplete="address-line1" required data-addr-req></div>
         <div class="field"><label for="o-apt">Apt, suite, unit <span class="opt">optional</span></label><input id="o-apt" name="address_unit" autocomplete="address-line2"></div>
         <div class="field"><label for="o-city">City</label><input id="o-city" name="address_city" autocomplete="address-level2" required data-addr-req></div>
         <div class="addr__row">
-          <div class="field"><label for="o-state">State</label><select id="o-state" name="address_state" autocomplete="address-level1" required data-addr-req><option value="">Select</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div>
-          <div class="field"><label for="o-zip">ZIP code</label><input id="o-zip" name="address_zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" required data-addr-req></div>
+          <div class="field" data-us-only><label for="o-state">State</label><select id="o-state" name="address_state" autocomplete="address-level1" required data-addr-req data-us-req><option value="">Select</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div>
+          <div class="field" data-intl-only hidden><label for="o-region">Province / region <span class="opt" data-region-opt>optional</span></label><input id="o-region" name="address_region" autocomplete="address-level1"></div>
+          <div class="field"><label for="o-zip" data-zip-label>ZIP code</label><input id="o-zip" name="address_zip" autocomplete="postal-code" maxlength="12" required data-addr-req data-zip></div>
         </div>
-        <p class="addr__note">Shipping is not charged now. Dior confirms the shipping cost by email before you pay.</p>
       </fieldset>
       <p class="addr__note" data-pickup-note hidden>Dior will email you the pickup location and a time that works.</p>
       <div class="field"><label for="o-note">Note <span class="opt">optional</span></label><textarea id="o-note" name="note" rows="3" placeholder="Gift note, delivery instructions or questions"></textarea></div>
@@ -101,7 +106,7 @@
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
-<script>window.KAANI = { base: "/", products: [{"slug": "diors-classic", "name": "Dior's Classic", "tagline": "Zesty ginger fiery heat", "heat": 3, "heat_label": "Very hot", "family": "Ginger", "img_card": "bottle-diors-classic-trio.webp", "line": "kaani", "price": 10.99}, {"slug": "salma", "name": "Salma", "tagline": "Aromatic garlic heat punch", "heat": 2, "heat_label": "Hot", "family": "Garlic", "img_card": "bottle-salma.webp", "line": "kaani", "price": 10.99}, {"slug": "chanah", "name": "Chanah", "tagline": "Tangy Dijon habanero kick", "heat": 1, "heat_label": "Medium", "family": "Habanero", "img_card": "bottle-chanah.webp", "line": "kaani", "price": 10.99}, {"slug": "trio", "name": "Kaani Trio Pack", "tagline": "Dior's Classic, Salma and Chanah", "heat": 0, "heat_label": "All three", "family": "Bundle", "img_card": "bottles-trio.webp", "line": "kaani", "price": 24.99}] };</script>
-<script src="/assets/js/site.js?v=663a02b3" defer></script>
+<script>window.KAANI = { base: "/", products: [{"slug": "diors-classic", "name": "Dior's Classic", "tagline": "Zesty ginger fiery heat", "heat": 3, "heat_label": "Very hot", "family": "Ginger", "img_card": "bottle-diors-classic-trio.webp", "line": "kaani", "price": 10.99}, {"slug": "salma", "name": "Salma", "tagline": "Aromatic garlic heat punch", "heat": 2, "heat_label": "Hot", "family": "Garlic", "img_card": "bottle-salma.webp", "line": "kaani", "price": 10.99}, {"slug": "chanah", "name": "Chanah", "tagline": "Tangy Dijon habanero kick", "heat": 1, "heat_label": "Medium", "family": "Habanero", "img_card": "bottle-chanah.webp", "line": "kaani", "price": 10.99}, {"slug": "trio", "name": "Kaani Trio Pack", "tagline": "Dior's Classic, Salma and Chanah", "heat": 0, "heat_label": "All three", "family": "Bundle", "img_card": "bottles-trio.webp", "line": "kaani", "price": 24.99}], ship: {"US": 14.0, "INTL": 35.0} };</script>
+<script src="/assets/js/site.js?v=5e6e92c8" defer></script>
 </body>
 </html>
