@@ -108,6 +108,11 @@ RECIPES = [
                'Top with a few drops of Salma and fresh herbs.']},
 ]
 PAIR_FOOD = {'diors-classic': ['wings', 'burger', 'taco'], 'salma': ['shrimp', 'eggs', 'bowl'], 'chanah': ['taco', 'bowl', 'burger']}
+def photo(name):
+    return (SITE / 'assets/img/photos' / (name + '.webp')).exists()
+def food_photo(name, alt, cls='fphoto'):
+    return (f'<img src="{rel("assets/img/photos/" + name + "-800.webp")}" srcset="{rel("assets/img/photos/" + name + "-800.webp")} 800w, '
+            f'{rel("assets/img/photos/" + name + ".webp")} 1600w" sizes="(max-width: 860px) 50vw, 400px" alt="{e(alt)}" class="{cls}" loading="lazy" decoding="async">')
 def food(name, cls='food'):
     return f'<img src="{rel("assets/img/food/" + name + ".svg")}" alt="" class="{cls}" width="200" height="140" loading="lazy" decoding="async">'
 
@@ -176,7 +181,7 @@ def header(active):
 <header class="hdr">
   <div class="wrap hdr__in">
     <button class="icon-btn hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav" data-menu>{icon('menu', 26)}</button>
-    <a class="hdr__logo" href="{rel()}" aria-label="Kaani by Dior's Homemade, home">{img('kaani-lockup-red.png', "Kaani by Dior's Homemade", '', *bottle_dims('kaani-lockup-red.png'), eager=True)}</a>
+    <a class="hdr__logo" href="{rel()}" aria-label="Kaani by Dior's Homemade, home">{img('kaani-lockup-dark.png', "Kaani by Dior's Homemade", '', *bottle_dims('kaani-lockup-dark.png'), eager=True)}</a>
     <nav class="hdr__nav" aria-label="Main"><ul>{links}</ul></nav>
     <div class="hdr__tools">
       <button class="icon-btn" type="button" aria-label="Search sauces" data-search-open>{icon('search', 24)}</button>
@@ -191,7 +196,7 @@ def footer():
     nav = ''.join(f'<li><a href="{rel(h)}">{e(t)}</a></li>' for t, h in NAV[1:])
     return f'''<footer class="ftr">
   <div class="wrap ftr__grid">
-    <div class="ftr__brand">{img('kaani-logo-red.png', "Kaani by Dior's Homemade", '', *bottle_dims('kaani-logo-red.png'))}
+    <div class="ftr__brand">{img('kaani-lockup-dark.png', "Kaani by Dior's Homemade", '', *bottle_dims('kaani-lockup-dark.png'))}
       <p>Handcrafted hot sauces by {e(BRAND['company'])}.</p></div>
     <div><h2 class="ftr__h">Sauces</h2><ul class="ftr__list">{prod}<li><a href="{rel('shop/#trio')}">Kaani Trio Pack</a></li></ul></div>
     <div><h2 class="ftr__h">Explore</h2><ul class="ftr__list">{nav}</ul></div>
@@ -356,8 +361,10 @@ def recipe_tiles(compact=True):
     out = []
     for r in RECIPES:
         p = BY_SLUG[r['sauce']]
-        out.append(f'''<a class="rtile rtile--{p['theme']}" href="{rel('recipes/#' + r['id'])}">
-  <span class="rtile__food">{food(r['food'])}</span>
+        has = photo(r['food'])
+        media = food_photo(r['food'], r['title'] + ', serving suggestion', 'rtile__photo') if has else f'<span class="rtile__food">{food(r["food"])}</span>'
+        out.append(f'''<a class="rtile rtile--{p['theme']}{' rtile--photo' if has else ''}" href="{rel('recipes/#' + r['id'])}">
+  {media}
   <span class="rtile__title">{e(r['title'])}</span>
   <span class="rtile__with">with {e(p['name'])}</span>
   <span class="rtile__go" aria-hidden="true">{icon('arrow', 18)}</span></a>''')
@@ -397,7 +404,7 @@ def build_home():
     <div class="story-band__copy"><h2 id="story-h" class="script-h">Our Story</h2>
       <p>{e(STORY_SHORT)}</p>
       <a class="text-link" href="{rel('story/')}">Learn more{icon('arrow', 16)}</a></div>
-    <div class="story-band__photo">{img('photo-trio-flat.webp', "The three Kaani sauce bottles: Dior's Classic, Salma and Chanah", 'photo', *bottle_dims('photo-trio-flat.webp'))}</div>
+    <div class="story-band__photo story-band__photo--studio"><span class="board board--s" aria-hidden="true"></span>{img('bottles-trio.webp', "The three Kaani sauce bottles: Dior's Classic, Salma and Chanah", 'story-band__bottles', *bottle_dims('bottles-trio.webp'))}</div>
   </div>
 </section>
 <section class="sec sec--paper" aria-labelledby="rec-h">
@@ -443,7 +450,7 @@ def build_product(p):
     ctx.depth = 2
     w, h = bottle_dims(p['img'])
     others = ''.join(flavor_card(o) for o in PRODUCTS if o is not p)
-    pair = ''.join(f'<li class="pair pair--{p["theme"]}">{food(f, "pair__food")}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for (t, d), f in zip(p['pairings'], PAIR_FOOD[p['slug']]))
+    pair = ''.join(f'<li class="pair pair--{p["theme"]}">{(food_photo(f, "", "pair__photo") if photo(f) else food(f, "pair__food"))}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for (t, d), f in zip(p['pairings'], PAIR_FOOD[p['slug']]))
     body = f'''<section class="phero">
   <div class="phero__art phero__art--{p['theme']}"><span class="board board--p" aria-hidden="true"></span>{img(p['img'], p['name'] + ' by Kaani, 5.2 oz bottle', 'phero__bottle', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span>{accents(p['slug'], 'hpacc')}</div>
   <div class="phero__copy">
@@ -490,7 +497,7 @@ def build_story():
     v = ''.join(f'<li><span class="val__ico">{icon(i, 30)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in vals)
     body = f'''<section class="page-hero"><div class="wrap"><h1 class="page-hero__title">Our Story</h1>{SWASH}<p>Homemade flavor, bottled with care.</p></div></section>
 <section class="sec sec--cream"><div class="wrap story">
-  <div class="story__photo">{img('photo-trio-standing.webp', "Dior's Classic, Salma and Chanah bottles standing together", 'photo', *bottle_dims('photo-trio-standing.webp'))}</div>
+  <div class="story__photo story__photo--studio"><span class="board board--s" aria-hidden="true"></span>{img('bottles-trio.webp', "Dior's Classic, Salma and Chanah bottles standing together", 'story-band__bottles', *bottle_dims('bottles-trio.webp'))}</div>
   <div class="story__copy">
     {img('kaani-logo-red.png', '', 'story__logo', *bottle_dims('kaani-logo-red.png'))}
     <p class="lead">{e(STORY_SHORT)}</p>
@@ -508,7 +515,8 @@ def build_recipes():
         p = BY_SLUG[r['sauce']]
         steps = ''.join(f'<li>{e(s)}</li>' for s in r['steps'])
         cards.append(f'''<article class="recipe" id="{r['id']}">
-  <div class="recipe__head recipe__head--{p['theme']}"><span class="rtile__food">{food(r['food'])}</span>
+  {('<figure class="recipe__photo">' + food_photo(r['food'], r['title'] + ', serving suggestion', '') + '<figcaption>Serving suggestion</figcaption></figure>') if photo(r['food']) else ''}
+  <div class="recipe__head recipe__head--{p['theme']}">{'' if photo(r['food']) else '<span class="recipe__food">' + food(r['food']) + '</span>'}
     <div><h2>{e(r['title'])}</h2><p>with <a href="{rel('shop/' + p['slug'] + '/')}">{e(p['name'])}</a> · {e(p['heat_label'])}</p></div></div>
   <ol class="recipe__steps">{steps}</ol>
   <button class="btn btn--outline-red btn--sm" type="button" data-add="{p['slug']}">{icon('cart', 16)}Add {e(p['name'])} to cart</button>
