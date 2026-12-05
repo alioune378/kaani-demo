@@ -603,3 +603,4 @@ h1, h2, h3 { line-height: 1.15; }
 .pair--text { justify-content: center; min-height: 140px; }
 .fact__care { margin-top: 10px !important; font-weight: 800; color: var(--red); font-size: .92rem; }
 .pair__photo { max-width: none; }
+.about-sauce__nick { margin: 0 0 4px; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 800; color: #FFD27A; }

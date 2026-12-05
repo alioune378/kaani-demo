@@ -45,43 +45,46 @@ PRODUCTS = [   # Senegal flag order: green, yellow, red (mildest to hottest)
         'slug': 'chanah', 'line': 'kaani', 'name': 'Chanah', 'tagline': 'Tangy Dijon habanero kick',
         'heat': 1, 'heat_label': 'Medium', 'family': 'Habanero', 'theme': 'green',
         'img': 'bottle-chanah.webp', 'img_card': 'bottle-chanah.webp',
-        'short': 'Tangy Dijon habanero kick with a vibrant, zesty flavor and smooth heat.',
-        'desc': 'A tangy, herb-bright sauce where Dijon meets habanero. Zesty, vibrant and smooth, with heat that builds without taking over.',
-        'notes': 'Bright and tangy with fresh herbs, a mustard bite and smooth habanero warmth.',
+        'short': 'Big-sister energy in a bottle: Dijon tang, fresh cilantro and a habanero kick that plays nice.',
+        'desc': "Chanah is named after Dior's sister, who still makes the best version of it back home. Dijon brings the tang, cilantro and bell peppers bring the bright, and habanero brings a smooth, friendly heat. One taste and your plain old mustard is officially retired.",
+        'notes': 'Tangy and bright up front, herby in the middle, with a warm habanero hug at the end.',
         'ingredients': 'Habanero peppers, bell peppers, fresh garlic, onions, cilantro, Dijon mustard, lemon juice, vinegar, salt and spices.',
         'use': 'Built to upgrade burgers, grilled steak, fried fish and all things veggies. Swap it for your everyday mustard.',
+        'nick': 'The Sister Sauce',
         'about': "Named after my sister, who still makes the absolute best version of this Dijon-habanero Kaani (pepper) sauce back home. Built to upgrade burgers, grilled steak, fried fish, and all things veggies. Swap it for your everyday mustard.",
-        'pairings': [('Burgers', 'Swap it for your everyday mustard.', 'burger'),
-                     ('Grilled steak and fried fish', 'Built to upgrade your steak and fish nights.', None),
-                     ('All things veggies', 'A tangy kick for your vegetables.', None)],
+        'pairings': [('Burgers', 'Retire the mustard. Chanah on both buns, and your burger finally has a personality.', 'burger'),
+                     ('Grilled steak and fried fish', 'Tangy heat that cuts right through a crispy fish fry or a smoky steak.', None),
+                     ('All things veggies', 'The kind of kick that makes you go back for seconds of the vegetables.', None)],
     },
     {
         'slug': 'salma', 'line': 'kaani', 'name': 'Salma', 'tagline': 'Aromatic garlic heat punch',
         'heat': 2, 'heat_label': 'Hot', 'family': 'Garlic', 'theme': 'gold',
         'img': 'bottle-salma.webp', 'img_card': 'bottle-salma.webp',
-        'short': 'Aromatic garlic heat punch with rich, savory depth and lively spice.',
-        'desc': 'An aromatic, garlic-forward sauce with a lively punch of heat and rich, savory depth. Made for anyone who believes there is no such thing as too much garlic.',
-        'notes': 'Garlic up front, a warm build of heat and a savory finish that rounds out every bite.',
+        'short': "Mom's garlic-habanero recipe, the one she made by the tub for the whole neighborhood.",
+        'desc': "Salma is named after Dior's mom, who taught her this recipe. Growing up, Mom made it by the tub and shared it with the neighbors and every visitor who walked through the door. Fresh garlic, onions and habanero with a cayenne punch: this is the bottle that ends up on everything.",
+        'notes': 'Garlic first, then a warm build of habanero and cayenne, with a savory finish that keeps you reaching back.',
         'ingredients': 'Habanero peppers, cayenne powder, fresh garlic, onions, lemon juice, vinegar, salt and spices.',
         'use': 'An everyday go-to for wings, pizza, chicken, baked fish and tacos. Drizzle on all meal prep.',
+        'nick': "Mom's Recipe",
         'about': "Named after my mom, who taught me this garlic-habanero Kaani (pepper) recipe. Growing up, she made tubs of it to share with our neighbors and every visitor who walked through our door. An everyday go-to for wings, pizza, chicken, baked fish, and tacos. Drizzle on all meal prep.",
-        'pairings': [('Wings and chicken', 'An everyday go-to for wings and chicken.', 'wings'),
-                     ('Pizza and tacos', 'Garlic heat for pizza night and taco night.', 'taco'),
-                     ('Meal prep', 'Drizzle on all meal prep, from baked fish to chicken and rice.', 'bowl')],
+        'pairings': [('Wings and chicken', 'Toss, lick your fingers, repeat.', 'wings'),
+                     ('Pizza and tacos', 'Pizza night and taco night just got promoted.', 'taco'),
+                     ('Meal prep', 'Same chicken and rice, whole new mood. Drizzle on all meal prep.', 'bowl')],
     },
     {
         'slug': 'diors-classic', 'line': 'kaani', 'name': "Dior's Classic", 'tagline': 'Zesty ginger fiery heat',
         'heat': 3, 'heat_label': 'Very hot', 'family': 'Ginger', 'theme': 'red',
         'img': 'bottle-diors-classic.webp', 'img_card': 'bottle-diors-classic-trio.webp',
-        'short': 'Zesty ginger fiery heat with a bold, balanced kick that lingers.',
-        'desc': 'A bold, handcrafted sauce that delivers a vibrant kick of zesty ginger and deep, lingering heat. Rich, balanced and full of flavor for those who love it hot.',
-        'notes': 'A bold, spicy profile with the bright warmth of ginger, a savory depth and a clean, fiery finish.',
+        'short': 'The happy accident: fiery ginger-habanero heat her friends would not stop asking for.',
+        'desc': "Dior created this one completely by accident, fell in love with it, then couldn't make it fast enough once her friends got a taste. Fresh ginger and habanero bring bold, zesty fire. It's the hottest of the three, so start with a few drops. You'll be back for more.",
+        'notes': 'Zesty ginger up front, a wave of habanero fire, and a long, warm finish.',
         'ingredients': 'Habanero peppers, sunflower oil, fresh ginger, lemon juice, salt and spices.',
         'use': 'Bring the serious heat to ribs, pulled chicken, rice bowls, empanadas and eggs. A few drops go a long way.',
+        'nick': 'The Happy Accident',
         'about': "Named after myself, I created this fiery ginger-habanero Kaani (pepper) recipe completely by accident, fell in love with it, and couldn't keep up once my friends tasted it and kept asking for more. Bring the serious heat to ribs, pulled chicken, rice bowls, empanadas, and eggs. A few drops go a long way.",
-        'pairings': [('Ribs and pulled chicken', 'Bring the serious heat to barbecue night.', None),
-                     ('Rice bowls and empanadas', 'A few drops go a long way.', 'bowl'),
-                     ('Eggs', 'Wake up breakfast with real fire.', 'eggs')],
+        'pairings': [('Ribs and pulled chicken', 'Barbecue night, now with serious heat.', None),
+                     ('Rice bowls and empanadas', 'A few drops go a long way. Trust her on this one.', 'bowl'),
+                     ('Eggs', 'Breakfast that wakes you up before the coffee does.', 'eggs')],
     },
 ]
 PRICE = 10.99            # confirmed by Dior (Dec 2026)
@@ -413,7 +416,7 @@ def trio_band():
     <div class="trio__card">
       <div class="trio__copy">
         <h2 id="trio-h" class="trio__title">The Kaani Trio Pack</h2>
-        <p>Experience the full flavor journey: Chanah, Salma and Dior's Classic in one bundle.</p>
+        <p>The whole family in one box: the sister sauce, Mom's recipe and Dior's happy accident. Chanah, Salma and Dior's Classic, from medium to very hot.</p>
         <ul class="trio__feats">
           <li>{icon('flame', 26)}<span>Three signature flavors</span></li>
           <li>{icon('leaf', 26)}<span>Handcrafted quality</span></li>
@@ -450,7 +453,7 @@ def reel_section():
     <div class="reel__copy">
       <p class="reel__kicker">From Dior's kitchen</p>
       <h2 id="reel-h" class="reel__title">Watch how Kaani is made</h2>{SWASH}
-      <p id="reel-desc">Fresh peppers, ginger, garlic and citrus, blended in small batches and bottled by hand. Meet Dior and the three sauces she makes.</p>
+      <p id="reel-desc">From the market bowl to the blender to the bottle. Meet Dior and the three family recipes she makes by hand in small batches.</p>
       <div class="reel__btns">{btn('Shop the sauces', rel('shop/'), 'gold')}
         <a class="text-link text-link--light" href="{BRAND['instagram']}" rel="noopener" target="_blank">More on Instagram {BRAND['ig_handle']}{icon('arrow', 16)}</a></div>
     </div>
@@ -467,14 +470,14 @@ def cta_band():
   </div>
 </section>'''
 
-STORY_SHORT = ("Kaani by Dior's Homemade was born from a love of real flavor, home-style cooking and the belief that great food brings people together. "
-               "Our sauces are handcrafted in small batches with quality ingredients and bold, balanced heat, made to turn everyday meals into something special.")
+STORY_SHORT = ("Kaani means pepper, and every bottle is a family story. One sauce is named after Dior's sister, one after her mom, and one after Dior herself, "
+               "the recipe she created by accident and her friends kept asking for. Made in small batches in her kitchen in Columbus, Ohio.")
 
 # ------------------------------------------------------------------ pages
 def build_home():
     ctx.depth = 0
     flav = ''.join(flavor_card(p) for p in PRODUCTS)
-    body = f'''{hero('Bold Homemade <em>Flavor</em>', 'Handcrafted gourmet sauces made with real ingredients, bold spices and a passion for unforgettable flavor.', 'Shop now', rel('shop/'))}
+    body = f'''{hero('Bold Homemade <em>Flavor</em>', 'Three family recipes, bottled by hand. Named after a sister, a mom and Dior herself. Pick your heat.', 'Shop now', rel('shop/'))}
 <section class="perks" aria-label="Why Kaani"><ul class="wrap perks__list">
   <li>{icon('leaf', 24)}<span><b>Real ingredients</b>Fresh peppers, ginger, garlic and herbs</span></li>
   <li>{icon('flame', 24)}<span><b>Three heat levels</b>Medium, hot and very hot</span></li>
@@ -553,7 +556,7 @@ def build_product(p):
 </section>
 <section class="about-sauce about-sauce--{p['theme']}" aria-labelledby="about-h"><div class="wrap about-sauce__in">
   <figure class="about-sauce__fig"><img src="{rel('assets/img/dior-600.webp')}" width="600" height="750" alt="Dior" loading="lazy" decoding="async"></figure>
-  <div><h2 id="about-h" class="about-sauce__h">About {e(p['name'])}</h2>
+  <div><p class="about-sauce__nick">{e(p['nick'])}</p><h2 id="about-h" class="about-sauce__h">About {e(p['name'])}</h2>
     <blockquote class="about-sauce__q"><p>{e(p['about'])}</p><footer>Dior, founder · <span class="about-sauce__made">Made in Columbus, Ohio</span></footer></blockquote></div>
 </div></section>
 <section class="sec sec--paper"><div class="wrap">{heading("Dior's Pairings")}<ul class="pairs">{pair}</ul></div></section>
@@ -589,7 +592,8 @@ def build_story():
   <div class="story__copy">
     {img('kaani-logo-red.png', '', 'story__logo', *bottle_dims('kaani-logo-red.png'))}
     <p class="lead">{e(STORY_SHORT)}</p>
-    <p>Every bottle starts in Dior's kitchen, with whole peppers, fresh ginger, garlic, herbs and citrus. Each sauce has its own personality, from the tangy Dijon kick of Chanah to the garlic punch of Salma and the fiery ginger of Dior's Classic.</p>
+    <p><b>Chanah</b> is for her sister, who still makes the best version of it back home. <b>Salma</b> is Mom's recipe, the one she made by the tub to share with the neighbors and every visitor who came through the door. And <b>Dior's Classic</b>? A happy accident in her own kitchen that her friends wouldn't stop asking for.</p>
+    <p>Every bottle starts with whole habanero peppers and fresh ingredients, blended in small batches and bottled by hand.</p>
     {btn('Shop the sauces', rel('shop/'), 'red')}
   </div></div></section>
 {reel_section()}
