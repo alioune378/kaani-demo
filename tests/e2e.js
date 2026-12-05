@@ -17,9 +17,9 @@ for(const [w,h,tag] of [[1440,900,'desktop'],[390,844,'mobile']]){
  ok(await p.$$eval('[data-product] .peps',e=>e.length)===3, tag+': heat indicators on every card');
  await p.click('[data-cart-open]'); await p.waitForTimeout(300);
  ok(await p.$$eval('.cart-item',e=>e.length)===3, tag+': drawer lists 3 lines');
- await p.click('.cart-item .qty button[aria-label="Increase"]'); ok(await p.textContent('[data-cart-count]')==='5', tag+': increase in drawer');
- await p.fill('#o-name','Test Customer'); await p.fill('#o-email','test@example.com'); await p.click('[data-order-form] [type=submit]'); await p.waitForTimeout(500);
- ok(/Thank you/.test(await p.textContent('[data-order-form] [data-form-msg]')), tag+': order request success message');
+ await p.click('.cart-item .qty button[aria-label^="Increase"]'); ok(await p.textContent('[data-cart-count]')==='5', tag+': increase in drawer');
+ await p.fill('#o-name','Test Customer'); await p.fill('#o-email','test@example.com'); await p.fill('#o-street','1 Test St'); await p.fill('#o-city','Columbus'); await p.selectOption('#o-state','OH'); await p.fill('#o-zip','43215'); await p.click('[data-order-form] [type=submit]'); await p.waitForTimeout(500);
+ ok(/Thank you/.test(await p.textContent('[data-order-done]')), tag+': order request success message');
  ok(posted && /form-name=order-request/.test(posted) && /items=/.test(posted) && /Dior/.test(decodeURIComponent(posted)), tag+': order payload includes items');
  await p.keyboard.press('Escape');
  await p.goto(B); ok(await p.isVisible('#trio [data-add="trio"]'), tag+': Trio Pack buy button on home');

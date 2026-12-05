@@ -61,6 +61,7 @@
     save(c);
   }
 
+  var orderDone = false;
   function render() {
     var c = cart(), n = c.reduce(function (a, i) { return a + i.qty; }, 0);
     $$('[data-cart-count]').forEach(function (el) { el.textContent = n; el.hidden = n === 0; });
@@ -74,6 +75,10 @@
       li.querySelector('h3').textContent = p.name;
       li.querySelector('p').textContent = money(p.price) + ' · ' + p.tagline + (p.slug === 'trio' ? '' : ' · 5.2 oz');
       var inp = li.querySelector('input'); inp.value = i.qty;
+      li.querySelector('.qty button').setAttribute('aria-label', 'Decrease ' + p.name);
+      li.querySelectorAll('.qty button')[1].setAttribute('aria-label', 'Increase ' + p.name);
+      inp.setAttribute('aria-label', p.name + ' quantity');
+      li.querySelector('.remove').setAttribute('aria-label', 'Remove ' + p.name);
       var btns = li.querySelectorAll('.qty button');
       btns[0].addEventListener('click', function () { setQty(i.slug, i.qty - 1); });
       btns[1].addEventListener('click', function () { setQty(i.slug, Math.min(24, i.qty + 1)); });
@@ -84,9 +89,12 @@
     var sub = c.reduce(function (a, i) { var p = bySlug[i.slug]; return a + (p && p.price ? p.price * i.qty : 0); }, 0);
     $$('[data-cart-subtotal]').forEach(function (el) { el.textContent = money(sub); });
     var empty = c.length === 0;
-    $('[data-cart-empty]').hidden = !empty; $('[data-cart-note]').hidden = empty; $('[data-order-form]').hidden = empty;
+    if (!empty) { orderDone = false; $('[data-order-done]').hidden = true; }
+    $('[data-cart-empty]').hidden = !empty || orderDone; $('[data-cart-note]').hidden = empty; $('[data-order-form]').hidden = empty;
+    var subEl = $('[data-order-subtotal]'); if (subEl) subEl.value = money(sub);
     $('[data-order-items]').value = c.map(function (i) { var p = bySlug[i.slug]; return i.qty + ' x ' + (p ? p.name + ' (' + money(p.price) + ')' : i.slug); }).join('; ') + (empty ? '' : ' | Subtotal ' + money(sub));
   }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function money(v) { return '$' + (v || 0).toFixed(2); }
 
   $$('[data-add]').forEach(function (b) {
@@ -118,16 +126,30 @@
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(form) })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
-          msg.classList.add('is-ok'); onOk(msg); form.reset();
+          var data = new FormData(form); msg.classList.add('is-ok'); onOk(msg, data); form.reset(); syncDelivery && syncDelivery();
         })
         .catch(function () { msg.classList.add('is-err'); msg.textContent = 'Sorry, that did not go through. Please email ' + (form.name === 'order-request' ? 'orders@diorshomemade.com' : 'dior@diorshomemade.com') + '.'; })
         .then(function () { btn.disabled = false; });
     });
   }
-  wire($('[data-order-form]'), function (msg) {
-    msg.textContent = 'Thank you! Your order request was sent. Dior will reply by email with the total and delivery details.';
-    store(false, []); setTimeout(render, 2500);
-    $$('[data-cart-count]').forEach(function (el) { el.hidden = true; });
+  /* delivery: address only for shipping */
+  function syncDelivery() {
+    var f = $('[data-order-form]'); if (!f) return;
+    var ship = (f.querySelector('[data-delivery]:checked') || {}).value !== 'Pickup';
+    $('[data-addr]').hidden = !ship; $('[data-pickup-note]').hidden = ship;
+    $$('[data-addr-req]').forEach(function (el) { el.required = ship; el.disabled = !ship; });
+  }
+  $$('[data-delivery]').forEach(function (r) { r.addEventListener('change', syncDelivery); });
+  syncDelivery();
+  wire($('[data-order-form]'), function (msg, data) {
+    var lines = cart().map(function (i) { var p = bySlug[i.slug]; return p ? '<li><span>' + i.qty + ' × ' + esc(p.name) + '</span><span>' + money(p.price * i.qty) + '</span></li>' : ''; }).join('');
+    var where = data.get('delivery') === 'Pickup' ? 'Local pickup' : 'Ship to ' + esc([data.get('address_street'), data.get('address_unit'), data.get('address_city'), data.get('address_state') + ' ' + data.get('address_zip')].filter(Boolean).join(', '));
+    var done = $('[data-order-done]'); msg.textContent = '';
+    done.innerHTML = '<h3>Order request sent</h3><p><strong>Thank you, ' + esc(data.get('name')) + '! Your order request was sent.</strong></p>' +
+      '<ul class="confirm__list">' + lines + '<li class="confirm__sub"><span>Subtotal</span><span>' + esc(data.get('subtotal')) + '</span></li></ul>' +
+      '<p>' + where + '</p><p>Dior will email <b>' + esc(data.get('email')) + '</b> with the final total' + (data.get('delivery') === 'Pickup' ? ', pickup details' : ' including shipping') + ' and how to pay. Nothing has been charged.</p>' +
+      '<a class="btn btn--red" href="' + K.base + 'shop/">Continue shopping</a>';
+    store(false, []); orderDone = true; render(); done.hidden = false; done.focus();
   });
   wire($('[data-contact-form]'), function (msg) { msg.textContent = 'Thank you! Your message was sent. We will reply by email.'; });
 

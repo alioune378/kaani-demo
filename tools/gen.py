@@ -12,6 +12,12 @@ import json, hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
+import os
+# Public address of the site. Change to https://diorshomemade.com once the domain is connected.
+BASE_URL = os.environ.get('KAANI_URL', 'https://kaanidemo.netlify.app').rstrip('/')
+# Demo stays hidden from search engines. Set KAANI_LAUNCH=1 (and BASE_URL) at launch.
+LAUNCH = os.environ.get('KAANI_LAUNCH') == '1'
+US_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
 
 BRAND = {
     'company': "Dior's Homemade LLC",
@@ -167,7 +173,7 @@ def rel(path=''):
 
 def img(src, alt, cls='', w=None, h=None, eager=False):
     wh = f' width="{w}" height="{h}"' if w and h else ''
-    return f'<img src="{rel("assets/img/" + src)}" alt="{e(alt)}" class="{cls}"{wh}{"" if eager else " loading=\"lazy\""} decoding="async">'
+    return f'<img src="{rel("assets/img/" + src)}" alt="{e(alt)}" class="{cls}"{wh}{" fetchpriority=\"high\"" if eager else " loading=\"lazy\""} decoding="async">'
 
 def btn(label, href, kind='gold', arrow=True, extra=''):
     return f'<a class="btn btn--{kind}" href="{href}"{extra}>{e(label)}{icon("arrow", 18) if arrow else ""}</a>'
@@ -196,7 +202,9 @@ def header(active):
       <button class="icon-btn cart-btn" type="button" aria-label="Open cart" data-cart-open>{icon('cart', 26)}<span class="cart-count" data-cart-count hidden>0</span></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" aria-label="Mobile" hidden><ul>{links}</ul></nav>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden><ul>{links}</ul>
+    <div class="mnav__foot"><a class="btn btn--gold btn--block" href="{rel('shop/#trio')}">Kaani Trio Pack · {money(TRIO_PRICE)}</a>
+      <p>Orders: <a href="mailto:{BRAND['orders']}">{BRAND['orders']}</a></p></div></nav>
 </header>'''
 
 def footer():
@@ -219,27 +227,41 @@ def footer():
 </footer>'''
 
 def drawers():
+    STATE_OPTS = ''.join(f'<option>{st}</option>' for st in US_STATES)
     return f'''<div class="scrim" data-scrim hidden></div>
 <aside class="drawer" id="cart" aria-label="Your cart" aria-hidden="true" data-cart>
   <div class="drawer__head"><h2 class="drawer__title">Your cart</h2><button class="icon-btn" type="button" aria-label="Close cart" data-cart-close>{icon('close', 24)}</button></div>
   <div class="drawer__body">
+    <div class="confirm" role="status" aria-live="polite" tabindex="-1" data-order-done hidden></div>
     <div data-cart-empty><p class="muted">Your cart is empty.</p>{btn('Shop the sauces', rel('shop/'), 'red')}</div>
     <ul class="cart-list" data-cart-list></ul>
     <div class="cart-note" data-cart-note hidden>
       <p class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></p>
-      <p>Send your order request and Dior will confirm by email with shipping or pickup and how to pay.</p>
+      <p>No payment is taken now. Dior reviews your request and emails you the final total, including shipping if you choose delivery, with how to pay.</p>
     </div>
     <form class="order-form" name="order-request" method="POST" data-netlify="true" netlify-honeypot="company_website" data-order-form hidden>
       <input type="hidden" name="form-name" value="order-request">
       <input type="hidden" name="items" data-order-items>
+      <input type="hidden" name="subtotal" data-order-subtotal>
       <p class="hp"><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
-      <div class="field"><label for="o-name">Name</label><input id="o-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="o-name">Full name</label><input id="o-name" name="name" required autocomplete="name"></div>
       <div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
       <div class="field"><label for="o-phone">Phone <span class="opt">optional</span></label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
       <fieldset class="field"><legend>Delivery</legend>
-        <label class="radio"><input type="radio" name="delivery" value="Shipping" checked> Ship to me</label>
-        <label class="radio"><input type="radio" name="delivery" value="Pickup"> Local pickup</label></fieldset>
-      <div class="field"><label for="o-note">Note <span class="opt">optional</span></label><textarea id="o-note" name="note" rows="3" placeholder="City and ZIP for shipping, gift note, questions"></textarea></div>
+        <label class="radio"><input type="radio" name="delivery" value="Shipping" checked data-delivery> Ship to me</label>
+        <label class="radio"><input type="radio" name="delivery" value="Pickup" data-delivery> Local pickup</label></fieldset>
+      <fieldset class="field addr" data-addr><legend>Shipping address</legend>
+        <div class="field"><label for="o-street">Street address</label><input id="o-street" name="address_street" autocomplete="address-line1" required data-addr-req></div>
+        <div class="field"><label for="o-apt">Apt, suite, unit <span class="opt">optional</span></label><input id="o-apt" name="address_unit" autocomplete="address-line2"></div>
+        <div class="field"><label for="o-city">City</label><input id="o-city" name="address_city" autocomplete="address-level2" required data-addr-req></div>
+        <div class="addr__row">
+          <div class="field"><label for="o-state">State</label><select id="o-state" name="address_state" autocomplete="address-level1" required data-addr-req><option value="">Select</option>{STATE_OPTS}</select></div>
+          <div class="field"><label for="o-zip">ZIP code</label><input id="o-zip" name="address_zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{{5}}(-[0-9]{{4}})?" maxlength="10" required data-addr-req></div>
+        </div>
+        <p class="addr__note">Shipping is not charged now. Dior confirms the shipping cost by email before you pay.</p>
+      </fieldset>
+      <p class="addr__note" data-pickup-note hidden>Dior will email you the pickup location and a time that works.</p>
+      <div class="field"><label for="o-note">Note <span class="opt">optional</span></label><textarea id="o-note" name="note" rows="3" placeholder="Gift note, delivery instructions or questions"></textarea></div>
       <button class="btn btn--gold btn--block" type="submit">Send order request{icon('arrow', 18)}</button>
       <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
     </form>
@@ -255,7 +277,9 @@ def drawers():
 </div>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>'''
 
-def page(path, title, desc, body, active=None):
+def page(path, title, desc, body, active=None, schema=''):
+    canon = BASE_URL + '/' + ('' if path in ('', '404.html') else path)
+    if path != '404.html': SITEMAP.append(canon)
     ctx.depth = None if path == '404.html' else path.count('/')
     css, js = ver('assets/css/site.css'), ver('assets/js/site.js')
     data = json.dumps([{k: p[k] for k in ('slug', 'name', 'tagline', 'heat', 'heat_label', 'family', 'img_card', 'line', 'price')} for p in PRODUCTS]
@@ -267,10 +291,13 @@ def page(path, title, desc, body, active=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex">
+{'' if LAUNCH else '<meta name="robots" content="noindex">'}
+<link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#140F0D">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kaani by Dior's Homemade">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{rel('og-image.jpg')}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE_URL}/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">{schema}
 <link rel="icon" href="{rel('favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="{rel('apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,6 +320,10 @@ def page(path, title, desc, body, active=None):
         out = SITE / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
+
+SITEMAP = []
+def ld(obj):
+    return '\n<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 # ------------------------------------------------------------------ sections
 def hero(title, sub, cta_label, cta_href, bottles='bottles-trio.webp', h1=True, alt="Kaani Dior's Classic, Salma and Chanah sauce bottles"):
@@ -424,7 +455,8 @@ def build_home():
 {cta_band()}'''
     page('', "Kaani by Dior's Homemade | Handcrafted Hot Sauces",
          "Kaani handcrafted hot sauces by Dior's Homemade: Dior's Classic, Salma and Chanah. Bold homemade flavor made with real ingredients.",
-         body, active='')
+         body, active='', schema=ld({'@context': 'https://schema.org', '@type': 'Organization', 'name': BRAND['company'], 'brand': 'Kaani',
+             'url': BASE_URL + '/', 'logo': BASE_URL + '/assets/img/kaani-logo-red.png', 'email': BRAND['email']}))
 
 def build_shop():
     ctx.depth = 1
@@ -469,7 +501,12 @@ def build_product(p):
 <section class="sec sec--paper"><div class="wrap">{heading('Suggested Pairings')}<ul class="pairs">{pair}</ul></div></section>
 <section class="sec sec--cream"><div class="wrap">{heading('Other Flavors in the Kaani Collection')}<div class="flavs flavs--two">{others}</div></div></section>'''
     page(f'shop/{p["slug"]}/', f"{p['name']}: {p['tagline']} | Kaani Hot Sauce",
-         f"Kaani {p['name']}, {p['heat_label'].lower()}: {p['short']}", body, active='shop/')
+         f"Kaani {p['name']}, {p['heat_label'].lower()}: {p['short']}", body, active='shop/',
+         schema=ld({'@context': 'https://schema.org', '@type': 'Product', 'name': f"{p['name']} Hot Sauce",
+             'brand': {'@type': 'Brand', 'name': 'Kaani'}, 'description': p['desc'], 'image': f"{BASE_URL}/assets/img/{p['img']}",
+             'size': '5.2 oz (155 g)', 'url': f"{BASE_URL}/shop/{p['slug']}/",
+             'offers': {'@type': 'Offer', 'price': f"{p['price']:.2f}", 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock',
+                        'seller': {'@type': 'Organization', 'name': BRAND['company']}}}))
 
 def build_flavors():
     ctx.depth = 1
@@ -549,4 +586,7 @@ def build_404():
 if __name__ == '__main__':
     build_home(); build_shop(); build_flavors(); build_story(); build_recipes(); build_contact(); build_404()
     for p in PRODUCTS: build_product(p)
+    (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in SITEMAP) + '</urlset>\n')
+    (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n' if LAUNCH else 'User-agent: *\nDisallow: /\n')
     print('built', len(list(SITE.rglob('*.html'))), 'pages')

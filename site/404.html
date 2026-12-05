@@ -6,14 +6,17 @@
 <title>Page not found | Kaani</title>
 <meta name="description" content="Page not found.">
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://kaanidemo.netlify.app/">
 <meta name="theme-color" content="#140F0D">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kaani by Dior's Homemade">
 <meta property="og:title" content="Page not found | Kaani"><meta property="og:description" content="Page not found.">
-<meta property="og:image" content="/og-image.jpg">
+<meta property="og:url" content="https://kaanidemo.netlify.app/"><meta property="og:image" content="https://kaanidemo.netlify.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=6ba526b4">
+<link rel="stylesheet" href="/assets/css/site.css?v=609ae797">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,14 +24,16 @@
 <header class="hdr">
   <div class="wrap hdr__in">
     <button class="icon-btn hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav" data-menu><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="hdr__logo" href="/" aria-label="Kaani by Dior's Homemade, home"><img src="/assets/img/kaani-lockup-dark.png" alt="Kaani by Dior&#x27;s Homemade" class="" width="720" height="232" decoding="async"></a>
+    <a class="hdr__logo" href="/" aria-label="Kaani by Dior's Homemade, home"><img src="/assets/img/kaani-lockup-dark.png" alt="Kaani by Dior&#x27;s Homemade" class="" width="720" height="232" fetchpriority="high" decoding="async"></a>
     <nav class="hdr__nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/shop/">Shop</a></li><li><a href="/flavors/">Flavors</a></li><li><a href="/story/">Our Story</a></li><li><a href="/recipes/">Recipes</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
     <div class="hdr__tools">
       <button class="icon-btn" type="button" aria-label="Search sauces" data-search-open><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <button class="icon-btn cart-btn" type="button" aria-label="Open cart" data-cart-open><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="cart-count" data-cart-count hidden>0</span></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" aria-label="Mobile" hidden><ul><li><a href="/">Home</a></li><li><a href="/shop/">Shop</a></li><li><a href="/flavors/">Flavors</a></li><li><a href="/story/">Our Story</a></li><li><a href="/recipes/">Recipes</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden><ul><li><a href="/">Home</a></li><li><a href="/shop/">Shop</a></li><li><a href="/flavors/">Flavors</a></li><li><a href="/story/">Our Story</a></li><li><a href="/recipes/">Recipes</a></li><li><a href="/contact/">Contact</a></li></ul>
+    <div class="mnav__foot"><a class="btn btn--gold btn--block" href="/shop/#trio">Kaani Trio Pack · $29.99</a>
+      <p>Orders: <a href="mailto:orders@diorshomemade.com">orders@diorshomemade.com</a></p></div></nav>
 </header>
 <main id="main">
 <section class="page-hero"><div class="wrap"><h1 class="page-hero__title">Page not found</h1><svg class="swash" viewBox="0 0 220 24" aria-hidden="true"><path d="M4 18C60 6 140 2 216 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><p>That page is not on the menu.</p><a class="btn btn--gold" href="/">Back to home<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
@@ -52,23 +57,36 @@
 <aside class="drawer" id="cart" aria-label="Your cart" aria-hidden="true" data-cart>
   <div class="drawer__head"><h2 class="drawer__title">Your cart</h2><button class="icon-btn" type="button" aria-label="Close cart" data-cart-close><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="drawer__body">
+    <div class="confirm" role="status" aria-live="polite" tabindex="-1" data-order-done hidden></div>
     <div data-cart-empty><p class="muted">Your cart is empty.</p><a class="btn btn--red" href="/shop/">Shop the sauces<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <ul class="cart-list" data-cart-list></ul>
     <div class="cart-note" data-cart-note hidden>
       <p class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></p>
-      <p>Send your order request and Dior will confirm by email with shipping or pickup and how to pay.</p>
+      <p>No payment is taken now. Dior reviews your request and emails you the final total, including shipping if you choose delivery, with how to pay.</p>
     </div>
     <form class="order-form" name="order-request" method="POST" data-netlify="true" netlify-honeypot="company_website" data-order-form hidden>
       <input type="hidden" name="form-name" value="order-request">
       <input type="hidden" name="items" data-order-items>
+      <input type="hidden" name="subtotal" data-order-subtotal>
       <p class="hp"><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
-      <div class="field"><label for="o-name">Name</label><input id="o-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="o-name">Full name</label><input id="o-name" name="name" required autocomplete="name"></div>
       <div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
       <div class="field"><label for="o-phone">Phone <span class="opt">optional</span></label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
       <fieldset class="field"><legend>Delivery</legend>
-        <label class="radio"><input type="radio" name="delivery" value="Shipping" checked> Ship to me</label>
-        <label class="radio"><input type="radio" name="delivery" value="Pickup"> Local pickup</label></fieldset>
-      <div class="field"><label for="o-note">Note <span class="opt">optional</span></label><textarea id="o-note" name="note" rows="3" placeholder="City and ZIP for shipping, gift note, questions"></textarea></div>
+        <label class="radio"><input type="radio" name="delivery" value="Shipping" checked data-delivery> Ship to me</label>
+        <label class="radio"><input type="radio" name="delivery" value="Pickup" data-delivery> Local pickup</label></fieldset>
+      <fieldset class="field addr" data-addr><legend>Shipping address</legend>
+        <div class="field"><label for="o-street">Street address</label><input id="o-street" name="address_street" autocomplete="address-line1" required data-addr-req></div>
+        <div class="field"><label for="o-apt">Apt, suite, unit <span class="opt">optional</span></label><input id="o-apt" name="address_unit" autocomplete="address-line2"></div>
+        <div class="field"><label for="o-city">City</label><input id="o-city" name="address_city" autocomplete="address-level2" required data-addr-req></div>
+        <div class="addr__row">
+          <div class="field"><label for="o-state">State</label><select id="o-state" name="address_state" autocomplete="address-level1" required data-addr-req><option value="">Select</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div>
+          <div class="field"><label for="o-zip">ZIP code</label><input id="o-zip" name="address_zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" required data-addr-req></div>
+        </div>
+        <p class="addr__note">Shipping is not charged now. Dior confirms the shipping cost by email before you pay.</p>
+      </fieldset>
+      <p class="addr__note" data-pickup-note hidden>Dior will email you the pickup location and a time that works.</p>
+      <div class="field"><label for="o-note">Note <span class="opt">optional</span></label><textarea id="o-note" name="note" rows="3" placeholder="Gift note, delivery instructions or questions"></textarea></div>
       <button class="btn btn--gold btn--block" type="submit">Send order request<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
     </form>
@@ -84,6 +102,6 @@
 </div>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 <script>window.KAANI = { base: "/", products: [{"slug": "diors-classic", "name": "Dior's Classic", "tagline": "Zesty ginger fiery heat", "heat": 3, "heat_label": "Very hot", "family": "Ginger", "img_card": "bottle-diors-classic-trio.webp", "line": "kaani", "price": 10.99}, {"slug": "salma", "name": "Salma", "tagline": "Aromatic garlic heat punch", "heat": 2, "heat_label": "Hot", "family": "Garlic", "img_card": "bottle-salma.webp", "line": "kaani", "price": 10.99}, {"slug": "chanah", "name": "Chanah", "tagline": "Tangy Dijon habanero kick", "heat": 1, "heat_label": "Medium", "family": "Habanero", "img_card": "bottle-chanah.webp", "line": "kaani", "price": 10.99}, {"slug": "trio", "name": "Kaani Trio Pack", "tagline": "Dior's Classic, Salma and Chanah", "heat": 0, "heat_label": "All three", "family": "Bundle", "img_card": "bottles-trio.webp", "line": "kaani", "price": 29.99}] };</script>
-<script src="/assets/js/site.js?v=c9f11218" defer></script>
+<script src="/assets/js/site.js?v=663a02b3" defer></script>
 </body>
 </html>
