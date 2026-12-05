@@ -13,10 +13,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=b2887ee8">
+<link rel="stylesheet" href="assets/css/site.css?v=d3f58b74">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="announce"><p>Handcrafted in small batches · Try all three with the <a href="shop/#trio">Kaani Trio Pack</a></p></div>
 <header class="hdr">
   <div class="wrap hdr__in">
     <button class="icon-btn hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav" data-menu><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -37,9 +38,20 @@
       <p class="hero__sub">Handcrafted gourmet sauces made with real ingredients, bold spices and a passion for unforgettable flavor.</p>
       <a class="btn btn--gold" href="shop/">Shop now<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="hero__art"><img src="assets/img/bottles-trio.webp" alt="Kaani Dior&#x27;s Classic, Salma and Chanah sauce bottles" class="hero__bottles" width="728" height="821" decoding="async"><span class="hero__shadow" aria-hidden="true"></span></div>
+    <div class="hero__art"><span class="board" aria-hidden="true"></span>
+      <img src="assets/img/accents/herb.svg" alt="" class="hacc hacc--herb" aria-hidden="true">
+      <img src="assets/img/bottles-trio.webp" alt="Kaani Dior&#x27;s Classic, Salma and Chanah sauce bottles" class="hero__bottles" width="728" height="821" decoding="async"><span class="hero__shadow" aria-hidden="true"></span>
+      <span class="hacc-row hacc-row--l" aria-hidden="true"><img src="assets/img/accents/garlic.svg" alt="" class="hacc hacc--garlic"><img src="assets/img/accents/clove.svg" alt="" class="hacc hacc--clove"><img src="assets/img/accents/ginger.svg" alt="" class="hacc hacc--ginger"></span>
+      <span class="hacc-row hacc-row--r" aria-hidden="true"><img src="assets/img/accents/chili.svg" alt="" class="hacc hacc--chili"><img src="assets/img/accents/habanero.svg" alt="" class="hacc hacc--hab"><img src="assets/img/accents/habanero.svg" alt="" class="hacc hacc--hab2"><img src="assets/img/accents/peppercorns.svg" alt="" class="hacc hacc--pc"></span>
+    </div>
   </div>
 </section>
+<section class="perks" aria-label="Why Kaani"><ul class="wrap perks__list">
+  <li><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14Z"/><path d="M5 19 14 10"/></svg><span><b>Real ingredients</b>Fresh peppers, ginger, garlic and herbs</span></li>
+  <li><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8Z"/></svg><span><b>Three heat levels</b>Medium, hot and very hot</span></li>
+  <li><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1 1-2 1-3M12 7c0-1 1-2 1-3M16 7c0-1 1-2 1-3"/></svg><span><b>Small batches</b>Made by hand in Dior's kitchen</span></li>
+  <li><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg><span><b>Gift-ready</b>The Kaani Trio Pack, $29.99</span></li>
+</ul></section>
 <section class="sec sec--cream" id="flavors" aria-labelledby="flav-h">
   <div class="wrap"><div class="sec-head"><span class="rule" aria-hidden="true"></span><h2 id="flav-h" class="sec-title">Our Signature Flavors</h2><span class="rule" aria-hidden="true"></span></div>
     <div class="flavs"><a class="flav flav--red" href="shop/diors-classic/">
@@ -49,6 +61,7 @@
     <span class="flav__tag">Zesty ginger fiery heat</span>
     <span class="flav__heat"><span class="peps" role="img" aria-label="Heat 3 of 3"><svg class="pep pep--on pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg><svg class="pep pep--on pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg><svg class="pep pep--on pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg></span><span class="pill pill--line">Very hot</span></span>
   </span>
+  <span class="facc" aria-hidden="true"><img src="assets/img/accents/ginger.svg" alt="" class="facc__i" style="width:46%;left:0%;bottom:0%;transform:rotate(-6deg)" loading="lazy"><img src="assets/img/accents/chili.svg" alt="" class="facc__i" style="width:54%;left:34%;bottom:4%;transform:rotate(8deg)" loading="lazy"><img src="assets/img/accents/chili.svg" alt="" class="facc__i" style="width:40%;left:52%;bottom:16%;transform:rotate(-14deg)" loading="lazy"></span>
   <span class="flav__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a><a class="flav flav--gold" href="shop/salma/">
   <span class="flav__bottle"><img src="assets/img/bottle-salma.webp" alt="Salma bottle" class="" width="232" height="821" loading="lazy" decoding="async"></span>
@@ -57,6 +70,7 @@
     <span class="flav__tag">Aromatic garlic heat punch</span>
     <span class="flav__heat"><span class="peps" role="img" aria-label="Heat 2 of 3"><svg class="pep pep--on pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg><svg class="pep pep--on pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg><svg class="pep pep--off pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg></span><span class="pill pill--line">Hot</span></span>
   </span>
+  <span class="facc" aria-hidden="true"><img src="assets/img/accents/garlic.svg" alt="" class="facc__i" style="width:30%;left:6%;bottom:0%;transform:rotate(0deg)" loading="lazy"><img src="assets/img/accents/garlic.svg" alt="" class="facc__i" style="width:24%;left:30%;bottom:2%;transform:rotate(10deg)" loading="lazy"><img src="assets/img/accents/clove.svg" alt="" class="facc__i" style="width:18%;left:54%;bottom:4%;transform:rotate(-20deg)" loading="lazy"><img src="assets/img/accents/herb.svg" alt="" class="facc__i" style="width:26%;left:68%;bottom:-10%;transform:rotate(0deg)" loading="lazy"></span>
   <span class="flav__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a><a class="flav flav--green" href="shop/chanah/">
   <span class="flav__bottle"><img src="assets/img/bottle-chanah.webp" alt="Chanah bottle" class="" width="237" height="802" loading="lazy" decoding="async"></span>
@@ -65,6 +79,7 @@
     <span class="flav__tag">Tangy Dijon habanero kick</span>
     <span class="flav__heat"><span class="peps" role="img" aria-label="Heat 1 of 3"><svg class="pep pep--on pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg><svg class="pep pep--off pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg><svg class="pep pep--off pep--light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5c.8-1.2 2.1-1.8 3.3-1.5-.9.4-1.5 1.1-1.7 2 2.3 1 3 3.8 1.6 6.6-2 4-6.5 8.4-12.2 9.7-1 .2-1.4-.9-.7-1.5 4.2-3.2 6.1-7.3 6.6-10.5.4-2.6 1.6-4.4 3.1-4.8Z"/></svg></span><span class="pill pill--line">Medium</span></span>
   </span>
+  <span class="facc" aria-hidden="true"><img src="assets/img/accents/habanero.svg" alt="" class="facc__i" style="width:26%;left:4%;bottom:0%;transform:rotate(-10deg)" loading="lazy"><img src="assets/img/accents/habanero.svg" alt="" class="facc__i" style="width:22%;left:26%;bottom:6%;transform:rotate(12deg)" loading="lazy"><img src="assets/img/accents/seeds.svg" alt="" class="facc__i" style="width:34%;left:46%;bottom:2%;transform:rotate(0deg)" loading="lazy"><img src="assets/img/accents/herb.svg" alt="" class="facc__i" style="width:26%;left:72%;bottom:-10%;transform:rotate(0deg)" loading="lazy"></span>
   <span class="flav__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a></div></div>
 </section>
@@ -82,17 +97,29 @@
     <div class="rec-row__intro"><h2 id="rec-h" class="script-h">Recipe Inspiration</h2><p>Delicious ways to enjoy Kaani at home.</p>
       <a class="btn btn--outline-red" href="recipes/">Explore recipes<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="rtiles"><a class="rtile rtile--red" href="recipes/#wings">
-  <span class="rtile__ico"><svg class="ico " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8Z"/></svg></span>
-  <span class="rtile__title">Spicy grilled wings</span>
+  <span class="rtile__food"><img src="assets/img/food/wings.svg" alt="" class="food" width="200" height="140" loading="lazy" decoding="async"></span>
+  <span class="rtile__title">Spicy oven wings</span>
   <span class="rtile__with">with Dior&#x27;s Classic</span>
   <span class="rtile__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rtile rtile--gold" href="recipes/#shrimp">
-  <span class="rtile__ico"><svg class="ico " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="13" r="6"/><path d="M16 13h6"/></svg></span>
+  <span class="rtile__food"><img src="assets/img/food/shrimp.svg" alt="" class="food" width="200" height="140" loading="lazy" decoding="async"></span>
   <span class="rtile__title">Garlic heat shrimp</span>
   <span class="rtile__with">with Salma</span>
+  <span class="rtile__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rtile rtile--green" href="recipes/#tacos">
+  <span class="rtile__food"><img src="assets/img/food/taco.svg" alt="" class="food" width="200" height="140" loading="lazy" decoding="async"></span>
+  <span class="rtile__title">Weeknight tacos</span>
+  <span class="rtile__with">with Chanah</span>
+  <span class="rtile__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rtile rtile--red" href="recipes/#burger">
+  <span class="rtile__food"><img src="assets/img/food/burger.svg" alt="" class="food" width="200" height="140" loading="lazy" decoding="async"></span>
+  <span class="rtile__title">Fire burger sauce</span>
+  <span class="rtile__with">with Dior&#x27;s Classic</span>
   <span class="rtile__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rtile rtile--green" href="recipes/#bowl">
-  <span class="rtile__ico"><svg class="ico " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1 1-2 1-3M12 7c0-1 1-2 1-3M16 7c0-1 1-2 1-3"/></svg></span>
+  <span class="rtile__food"><img src="assets/img/food/bowl.svg" alt="" class="food" width="200" height="140" loading="lazy" decoding="async"></span>
   <span class="rtile__title">Chicken and rice meal prep</span>
   <span class="rtile__with">with Chanah</span>
+  <span class="rtile__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rtile rtile--gold" href="recipes/#eggs">
+  <span class="rtile__food"><img src="assets/img/food/eggs.svg" alt="" class="food" width="200" height="140" loading="lazy" decoding="async"></span>
+  <span class="rtile__title">Salma breakfast eggs</span>
+  <span class="rtile__with">with Salma</span>
   <span class="rtile__go" aria-hidden="true"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
@@ -127,7 +154,8 @@
     <div data-cart-empty><p class="muted">Your cart is empty.</p><a class="btn btn--red" href="shop/">Shop the sauces<svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <ul class="cart-list" data-cart-list></ul>
     <div class="cart-note" data-cart-note hidden>
-      <p><strong>Prices coming soon.</strong> Send your order request and Dior will reply by email with the total, pickup or shipping.</p>
+      <p class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></p>
+      <p>Send your order request and Dior will confirm by email with shipping or pickup and how to pay.</p>
     </div>
     <form class="order-form" name="order-request" method="POST" data-netlify="true" netlify-honeypot="company_website" data-order-form hidden>
       <input type="hidden" name="form-name" value="order-request">
@@ -154,7 +182,7 @@
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
-<script>window.KAANI = { base: "", products: [{"slug": "diors-classic", "name": "Dior's Classic", "tagline": "Zesty ginger fiery heat", "heat": 3, "heat_label": "Very hot", "family": "Ginger", "img_card": "bottle-diors-classic-trio.webp", "line": "kaani"}, {"slug": "salma", "name": "Salma", "tagline": "Aromatic garlic heat punch", "heat": 2, "heat_label": "Hot", "family": "Garlic", "img_card": "bottle-salma.webp", "line": "kaani"}, {"slug": "chanah", "name": "Chanah", "tagline": "Tangy Dijon habanero kick", "heat": 1, "heat_label": "Medium", "family": "Habanero", "img_card": "bottle-chanah.webp", "line": "kaani"}, {"slug": "trio", "name": "Kaani Trio Pack", "tagline": "Dior's Classic, Salma and Chanah", "heat": 0, "heat_label": "All three", "family": "Bundle", "img_card": "bottles-trio.webp", "line": "kaani"}] };</script>
-<script src="assets/js/site.js?v=86758694" defer></script>
+<script>window.KAANI = { base: "", products: [{"slug": "diors-classic", "name": "Dior's Classic", "tagline": "Zesty ginger fiery heat", "heat": 3, "heat_label": "Very hot", "family": "Ginger", "img_card": "bottle-diors-classic-trio.webp", "line": "kaani", "price": 10.99}, {"slug": "salma", "name": "Salma", "tagline": "Aromatic garlic heat punch", "heat": 2, "heat_label": "Hot", "family": "Garlic", "img_card": "bottle-salma.webp", "line": "kaani", "price": 10.99}, {"slug": "chanah", "name": "Chanah", "tagline": "Tangy Dijon habanero kick", "heat": 1, "heat_label": "Medium", "family": "Habanero", "img_card": "bottle-chanah.webp", "line": "kaani", "price": 10.99}, {"slug": "trio", "name": "Kaani Trio Pack", "tagline": "Dior's Classic, Salma and Chanah", "heat": 0, "heat_label": "All three", "family": "Bundle", "img_card": "bottles-trio.webp", "line": "kaani", "price": 29.99}] };</script>
+<script src="assets/js/site.js?v=cd55dac7" defer></script>
 </body>
 </html>

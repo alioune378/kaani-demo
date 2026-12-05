@@ -11,6 +11,8 @@ for(const [w,h,tag] of [[1440,900,'desktop'],[390,844,'mobile']]){
  ok(await p.textContent('[data-cart-count]')==='2', tag+': adds quantity 2 to cart');
  await p.goto(B+'shop/'); await p.click('[data-add="salma"]'); await p.click('[data-add="trio"]');
  ok(await p.textContent('[data-cart-count]')==='4', tag+': cart persists across pages (4 items)');
+ ok(await p.textContent('[data-cart-subtotal]')==='$62.96', tag+': subtotal $62.96 (3 sauces + Trio)');
+ ok((await p.textContent('.pcard .price'))==='$10.99', tag+': shop shows prices');
  await p.click('[data-heat-filter="1"]'); const vis=await p.$$eval('[data-product]',els=>els.filter(e=>!e.hidden).length);
  ok(vis===1, tag+': heat filter Medium shows 1 sauce');
  await p.click('[data-clear-filters]'); ok(await p.$$eval('[data-product]',els=>els.filter(e=>!e.hidden).length)===3, tag+': clear filters');

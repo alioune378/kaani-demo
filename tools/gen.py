@@ -33,8 +33,8 @@ PRODUCTS = [
         'ingredients': 'Habanero peppers, fresh ginger, garlic, onion and lemon.',
         'use': 'Drizzle, dip, marinate or cook with it to add zesty heat and rich, homemade flavor to your favorite meals.',
         'pairings': [('Spicy wings', 'Toss hot wings in a spoonful right out of the oven.'),
-                     ('Grilled meat', 'Brush on steak, lamb or chicken in the last minutes on the grill.'),
-                     ('Chicken sandwiches', 'Mix into mayo for a sandwich spread with real fire.')],
+                     ('Burgers', 'Mix into mayo for a burger sauce with real fire.'),
+                     ('Tacos', 'A few drops on beef or chicken tacos.')],
     },
     {
         'slug': 'salma', 'line': 'kaani', 'name': 'Salma', 'tagline': 'Aromatic garlic heat punch',
@@ -46,8 +46,8 @@ PRODUCTS = [
         'ingredients': 'Garlic-forward with hot peppers. The full ingredient list is on every bottle.',
         'use': 'Spoon over eggs, shrimp, rice and roasted vegetables, or stir into a pan sauce at the end of cooking.',
         'pairings': [('Garlic shrimp', 'Sauté shrimp in butter and finish with a spoonful of Salma.'),
-                     ('Eggs and rice', 'A few drops wake up a quick breakfast or a rice bowl.'),
-                     ('Roasted potatoes', 'Toss hot potatoes in olive oil and Salma before serving.')],
+                     ('Eggs', 'A few drops wake up a quick breakfast.'),
+                     ('Rice bowls', 'Spoon over rice, chicken and greens.')],
     },
     {
         'slug': 'chanah', 'line': 'kaani', 'name': 'Chanah', 'tagline': 'Tangy Dijon habanero kick',
@@ -58,28 +58,58 @@ PRODUCTS = [
         'notes': 'Bright and tangy with fresh herbs, a mustard bite and smooth habanero warmth.',
         'ingredients': 'Habanero peppers, cilantro, garlic, lemon, bell pepper and Dijon mustard.',
         'use': 'Great on fish, chicken and sandwiches, or whisked with olive oil into a quick dressing.',
-        'pairings': [('Grilled fish', 'Spoon over salmon or tilapia straight off the heat.'),
+        'pairings': [('Tacos', 'Tangy heat on fish, beef or chicken tacos.'),
                      ('Chicken and rice', 'A meal-prep favorite: chicken, rice and a drizzle of Chanah.'),
-                     ('Sandwiches and wraps', 'Swap plain mustard for a tangy, spicy upgrade.')],
+                     ('Burgers and wraps', 'Swap plain mustard for a tangy, spicy upgrade.')],
     },
 ]
+PRICE = 10.99            # demo prices: confirm with Dior before launch
+TRIO_PRICE = 29.99
+for _p in PRODUCTS: _p['price'] = PRICE
 BY_SLUG = {p['slug']: p for p in PRODUCTS}
+def money(v): return f'${v:,.2f}'
+ACCENTS = {   # decorative ingredient illustrations per sauce (assets/img/accents/*.svg)
+    'diors-classic': [('ginger', 46, 0, 0, -6), ('chili', 54, 34, 4, 8), ('chili', 40, 52, 16, -14)],
+    'salma': [('garlic', 30, 6, 0, 0), ('garlic', 24, 30, 2, 10), ('clove', 18, 54, 4, -20), ('herb', 26, 68, -10, 0)],
+    'chanah': [('habanero', 26, 4, 0, -10), ('habanero', 22, 26, 6, 12), ('seeds', 34, 46, 2, 0), ('herb', 26, 72, -10, 0)],
+}
+def accents(slug, cls='acc'):
+    out = []
+    for name, w, left, bottom, rot in ACCENTS[slug]:
+        out.append(f'<img src="{rel("assets/img/accents/" + name + ".svg")}" alt="" class="{cls}__i" style="width:{w}%;left:{left}%;bottom:{bottom}%;transform:rotate({rot}deg)" loading="lazy">')
+    return f'<span class="{cls}" aria-hidden="true">{"".join(out)}</span>'
+
 THEMES = {'red': ('#8E1A1F', '#5E0F13'), 'gold': ('#E8A623', '#C17E0E'), 'green': ('#1F4A2C', '#12301C')}
 
 RECIPES = [
-    {'id': 'wings', 'title': 'Spicy grilled wings', 'sauce': 'diors-classic', 'icon': 'flame',
+    {'id': 'wings', 'title': 'Spicy oven wings', 'sauce': 'diors-classic', 'food': 'wings',
      'steps': ['Season 2 lb of wings with salt, pepper and a little oil.',
                'Bake at 425°F for about 40 minutes, turning once, until crisp and cooked through.',
                "Toss hot wings with 3 tablespoons of Dior's Classic and a squeeze of lemon."]},
-    {'id': 'shrimp', 'title': 'Garlic heat shrimp', 'sauce': 'salma', 'icon': 'pan',
+    {'id': 'shrimp', 'title': 'Garlic heat shrimp', 'sauce': 'salma', 'food': 'shrimp',
      'steps': ['Melt a tablespoon of butter in a hot pan.',
                'Add 1 lb of peeled shrimp and cook 2 minutes per side.',
                'Off the heat, stir in 2 tablespoons of Salma. Serve over rice.']},
-    {'id': 'bowl', 'title': 'Chicken and rice meal prep', 'sauce': 'chanah', 'icon': 'bowl',
+    {'id': 'tacos', 'title': 'Weeknight tacos', 'sauce': 'chanah', 'food': 'taco',
+     'steps': ['Brown 1 lb of ground beef or chicken with onion, garlic and cumin.',
+               'Warm tortillas and fill with the meat, lettuce, tomato and a little cheese.',
+               'Finish each taco with a drizzle of Chanah for a tangy, smooth heat.']},
+    {'id': 'burger', 'title': 'Fire burger sauce', 'sauce': 'diors-classic', 'food': 'burger',
+     'steps': ["Stir 1 tablespoon of Dior's Classic into 1/4 cup of mayo.",
+               'Grill your burgers and toast the buns.',
+               'Spread the sauce on both buns, then stack with lettuce, tomato and cheese.']},
+    {'id': 'bowl', 'title': 'Chicken and rice meal prep', 'sauce': 'chanah', 'food': 'bowl',
      'steps': ['Grill or bake seasoned chicken breast and slice it.',
                'Divide over rice and greens in meal-prep containers.',
                'Add a drizzle of Chanah to each bowl, or pack it on the side.']},
+    {'id': 'eggs', 'title': 'Salma breakfast eggs', 'sauce': 'salma', 'food': 'eggs',
+     'steps': ['Fry two eggs in butter until the whites are set.',
+               'Serve over toast or leftover rice.',
+               'Top with a few drops of Salma and fresh herbs.']},
 ]
+PAIR_FOOD = {'diors-classic': ['wings', 'burger', 'taco'], 'salma': ['shrimp', 'eggs', 'bowl'], 'chanah': ['taco', 'bowl', 'burger']}
+def food(name, cls='food'):
+    return f'<img src="{rel("assets/img/food/" + name + ".svg")}" alt="" class="{cls}" width="200" height="140" loading="lazy" decoding="async">'
 
 # ------------------------------------------------------------------ helpers
 def ver(path):
@@ -142,6 +172,7 @@ NAV = [('Home', ''), ('Shop', 'shop/'), ('Flavors', 'flavors/'), ('Our Story', '
 def header(active):
     links = ''.join(f'<li><a href="{rel(h)}"{" aria-current=\"page\"" if h == active else ""}>{e(t)}</a></li>' for t, h in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
+<div class="announce"><p>Handcrafted in small batches · Try all three with the <a href="{rel('shop/#trio')}">Kaani Trio Pack</a></p></div>
 <header class="hdr">
   <div class="wrap hdr__in">
     <button class="icon-btn hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav" data-menu>{icon('menu', 26)}</button>
@@ -182,7 +213,8 @@ def drawers():
     <div data-cart-empty><p class="muted">Your cart is empty.</p>{btn('Shop the sauces', rel('shop/'), 'red')}</div>
     <ul class="cart-list" data-cart-list></ul>
     <div class="cart-note" data-cart-note hidden>
-      <p><strong>Prices coming soon.</strong> Send your order request and Dior will reply by email with the total, pickup or shipping.</p>
+      <p class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></p>
+      <p>Send your order request and Dior will confirm by email with shipping or pickup and how to pay.</p>
     </div>
     <form class="order-form" name="order-request" method="POST" data-netlify="true" netlify-honeypot="company_website" data-order-form hidden>
       <input type="hidden" name="form-name" value="order-request">
@@ -213,8 +245,8 @@ def drawers():
 def page(path, title, desc, body, active=None):
     ctx.depth = None if path == '404.html' else path.count('/')
     css, js = ver('assets/css/site.css'), ver('assets/js/site.js')
-    data = json.dumps([{k: p[k] for k in ('slug', 'name', 'tagline', 'heat', 'heat_label', 'family', 'img_card', 'line')} for p in PRODUCTS]
-                      + [{'slug': 'trio', 'name': 'Kaani Trio Pack', 'tagline': "Dior's Classic, Salma and Chanah", 'heat': 0, 'heat_label': 'All three', 'family': 'Bundle', 'img_card': 'bottles-trio.webp', 'line': 'kaani'}])
+    data = json.dumps([{k: p[k] for k in ('slug', 'name', 'tagline', 'heat', 'heat_label', 'family', 'img_card', 'line', 'price')} for p in PRODUCTS]
+                      + [{'slug': 'trio', 'name': 'Kaani Trio Pack', 'tagline': "Dior's Classic, Salma and Chanah", 'heat': 0, 'heat_label': 'All three', 'family': 'Bundle', 'img_card': 'bottles-trio.webp', 'line': 'kaani', 'price': TRIO_PRICE}])
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -260,7 +292,12 @@ def hero(title, sub, cta_label, cta_href, bottles='bottles-trio.webp', h1=True, 
       <p class="hero__sub">{e(sub)}</p>
       {btn(cta_label, cta_href)}
     </div>
-    <div class="hero__art">{img(bottles, alt, 'hero__bottles', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span></div>
+    <div class="hero__art"><span class="board" aria-hidden="true"></span>
+      <img src="{rel('assets/img/accents/herb.svg')}" alt="" class="hacc hacc--herb" aria-hidden="true">
+      {img(bottles, alt, 'hero__bottles', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span>
+      <span class="hacc-row hacc-row--l" aria-hidden="true"><img src="{rel('assets/img/accents/garlic.svg')}" alt="" class="hacc hacc--garlic"><img src="{rel('assets/img/accents/clove.svg')}" alt="" class="hacc hacc--clove"><img src="{rel('assets/img/accents/ginger.svg')}" alt="" class="hacc hacc--ginger"></span>
+      <span class="hacc-row hacc-row--r" aria-hidden="true"><img src="{rel('assets/img/accents/chili.svg')}" alt="" class="hacc hacc--chili"><img src="{rel('assets/img/accents/habanero.svg')}" alt="" class="hacc hacc--hab"><img src="{rel('assets/img/accents/habanero.svg')}" alt="" class="hacc hacc--hab2"><img src="{rel('assets/img/accents/peppercorns.svg')}" alt="" class="hacc hacc--pc"></span>
+    </div>
   </div>
 </section>'''
 
@@ -273,6 +310,7 @@ def flavor_card(p, big=False):
     <span class="flav__tag">{e(p['tagline'])}</span>
     <span class="flav__heat">{peppers(p['heat'], light=True)}<span class="pill pill--line">{e(p['heat_label'])}</span></span>
   </span>
+  {accents(p['slug'], 'facc')}
   <span class="flav__go" aria-hidden="true">{icon('arrow', 18)}</span>
 </a>'''
 
@@ -284,9 +322,10 @@ def product_card(p):
     <span class="pcard__copy"><span class="pcard__name">{e(p['name'])}</span>
     <span class="pcard__desc">{e(p['short'])}</span>
     <span class="pcard__heat">{peppers(p['heat'], light=True)}<span class="pill pill--line">{e(p['heat_label'])}</span></span></span>
+    {accents(p['slug'], 'pacc')}
   </a>
   <div class="pcard__foot">
-    <div><p class="price">Price coming soon</p><p class="muted small">5.2 oz (155 g)</p></div>
+    <div><p class="price">{money(p['price'])}</p><p class="muted small">5.2 oz (155 g)</p></div>
     <div class="pcard__btns"><a class="btn btn--outline btn--sm" href="{rel('shop/' + p['slug'] + '/')}">View details</a>
     <button class="btn btn--red btn--sm" type="button" data-add="{p['slug']}">{icon('cart', 16)}Add to cart</button></div>
   </div>
@@ -307,7 +346,7 @@ def trio_band():
         </ul>
       </div>
       <div class="trio__art">{img('bottles-trio.webp', 'The three Kaani sauces together', '', w, h)}</div>
-      <div class="trio__buy"><span class="trio__badge">Bundle<br>price<br>coming soon</span>
+      <div class="trio__buy"><span class="trio__badge"><small>Bundle &amp; save</small><b>{money(TRIO_PRICE)}</b><small>({money(PRICE*3)} value)</small></span>
         <button class="btn btn--gold" type="button" data-add="trio">Add Trio Pack to cart{icon('arrow', 18)}</button></div>
     </div>
   </div>
@@ -318,7 +357,7 @@ def recipe_tiles(compact=True):
     for r in RECIPES:
         p = BY_SLUG[r['sauce']]
         out.append(f'''<a class="rtile rtile--{p['theme']}" href="{rel('recipes/#' + r['id'])}">
-  <span class="rtile__ico">{icon(r['icon'], 34)}</span>
+  <span class="rtile__food">{food(r['food'])}</span>
   <span class="rtile__title">{e(r['title'])}</span>
   <span class="rtile__with">with {e(p['name'])}</span>
   <span class="rtile__go" aria-hidden="true">{icon('arrow', 18)}</span></a>''')
@@ -342,6 +381,12 @@ def build_home():
     ctx.depth = 0
     flav = ''.join(flavor_card(p) for p in PRODUCTS)
     body = f'''{hero('Bold Homemade <em>Flavor</em>', 'Handcrafted gourmet sauces made with real ingredients, bold spices and a passion for unforgettable flavor.', 'Shop now', rel('shop/'))}
+<section class="perks" aria-label="Why Kaani"><ul class="wrap perks__list">
+  <li>{icon('leaf', 24)}<span><b>Real ingredients</b>Fresh peppers, ginger, garlic and herbs</span></li>
+  <li>{icon('flame', 24)}<span><b>Three heat levels</b>Medium, hot and very hot</span></li>
+  <li>{icon('bowl', 24)}<span><b>Small batches</b>Made by hand in Dior's kitchen</span></li>
+  <li>{icon('gift', 24)}<span><b>Gift-ready</b>The Kaani Trio Pack, {money(TRIO_PRICE)}</span></li>
+</ul></section>
 <section class="sec sec--cream" id="flavors" aria-labelledby="flav-h">
   <div class="wrap">{heading('Our Signature Flavors').replace('<h2 class="sec-title">', '<h2 id="flav-h" class="sec-title">')}
     <div class="flavs">{flav}</div></div>
@@ -398,16 +443,16 @@ def build_product(p):
     ctx.depth = 2
     w, h = bottle_dims(p['img'])
     others = ''.join(flavor_card(o) for o in PRODUCTS if o is not p)
-    pair = ''.join(f'<li class="pair pair--{p["theme"]}"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in p['pairings'])
+    pair = ''.join(f'<li class="pair pair--{p["theme"]}">{food(f, "pair__food")}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for (t, d), f in zip(p['pairings'], PAIR_FOOD[p['slug']]))
     body = f'''<section class="phero">
-  <div class="phero__art phero__art--{p['theme']}">{img(p['img'], p['name'] + ' by Kaani, 5.2 oz bottle', 'phero__bottle', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span></div>
+  <div class="phero__art phero__art--{p['theme']}"><span class="board board--p" aria-hidden="true"></span>{img(p['img'], p['name'] + ' by Kaani, 5.2 oz bottle', 'phero__bottle', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span>{accents(p['slug'], 'hpacc')}</div>
   <div class="phero__copy">
     <p class="phero__brand"><span class="rule" aria-hidden="true"></span>KAANI <span>by Dior's Homemade</span><span class="rule" aria-hidden="true"></span></p>
     <h1 class="phero__name">{e(p['name'])}</h1>
     <p class="phero__tag">{e(p['tagline'])}</p>{SWASH}
     <div class="phero__heat">{peppers(p['heat'])}<span class="pill pill--red">{e(p['heat_label'])}</span></div>
     <p class="phero__desc">{e(p['desc'])}</p>
-    <div class="phero__price"><span class="price price--big">Price coming soon</span><span class="muted">Net Wt. 5.2 oz (155 g)</span></div>
+    <div class="phero__price"><span class="price price--big">{money(p['price'])}</span><span class="muted">Net Wt. 5.2 oz (155 g)</span></div>
     <div class="buy">
       <div class="qty" data-qty><button type="button" aria-label="Decrease quantity" data-qty-dec>−</button><input type="number" min="1" max="24" value="1" aria-label="Quantity" data-qty-input><button type="button" aria-label="Increase quantity" data-qty-inc>+</button></div>
       <button class="btn btn--gold btn--lg" type="button" data-add="{p['slug']}" data-with-qty>{icon('cart', 20)}Add to cart</button>
@@ -463,7 +508,7 @@ def build_recipes():
         p = BY_SLUG[r['sauce']]
         steps = ''.join(f'<li>{e(s)}</li>' for s in r['steps'])
         cards.append(f'''<article class="recipe" id="{r['id']}">
-  <div class="recipe__head recipe__head--{p['theme']}"><span class="rtile__ico">{icon(r['icon'], 34)}</span>
+  <div class="recipe__head recipe__head--{p['theme']}"><span class="rtile__food">{food(r['food'])}</span>
     <div><h2>{e(r['title'])}</h2><p>with <a href="{rel('shop/' + p['slug'] + '/')}">{e(p['name'])}</a> · {e(p['heat_label'])}</p></div></div>
   <ol class="recipe__steps">{steps}</ol>
   <button class="btn btn--outline-red btn--sm" type="button" data-add="{p['slug']}">{icon('cart', 16)}Add {e(p['name'])} to cart</button>
@@ -471,7 +516,7 @@ def build_recipes():
     body = f'''<section class="page-hero"><div class="wrap"><h1 class="page-hero__title">Recipe Inspiration</h1>{SWASH}<p>Simple, delicious ways to enjoy Kaani at home.</p></div></section>
 <section class="sec sec--cream"><div class="wrap recipes">{''.join(cards)}</div></section>
 {cta_band()}'''
-    page('recipes/', "Recipes with Kaani Hot Sauce | Dior's Homemade", 'Easy recipes with Kaani hot sauces: spicy wings, garlic shrimp and chicken and rice meal prep.', body, active='recipes/')
+    page('recipes/', "Recipes with Kaani Hot Sauce | Dior's Homemade", 'Easy recipes with Kaani hot sauces: wings, garlic shrimp, tacos, burgers, rice bowls and eggs.', body, active='recipes/')
 
 def build_contact():
     ctx.depth = 1

@@ -72,7 +72,7 @@
         '<div class="qty"><button type="button" aria-label="Decrease">−</button><input type="number" min="0" max="24" aria-label="Quantity"><button type="button" aria-label="Increase">+</button></div>' +
         '<button type="button" class="remove">Remove</button>';
       li.querySelector('h3').textContent = p.name;
-      li.querySelector('p').textContent = p.tagline + (p.slug === 'trio' ? '' : ' · 5.2 oz');
+      li.querySelector('p').textContent = money(p.price) + ' · ' + p.tagline + (p.slug === 'trio' ? '' : ' · 5.2 oz');
       var inp = li.querySelector('input'); inp.value = i.qty;
       var btns = li.querySelectorAll('.qty button');
       btns[0].addEventListener('click', function () { setQty(i.slug, i.qty - 1); });
@@ -81,10 +81,13 @@
       li.querySelector('.remove').addEventListener('click', function () { setQty(i.slug, 0); });
       list.appendChild(li);
     });
+    var sub = c.reduce(function (a, i) { var p = bySlug[i.slug]; return a + (p && p.price ? p.price * i.qty : 0); }, 0);
+    $$('[data-cart-subtotal]').forEach(function (el) { el.textContent = money(sub); });
     var empty = c.length === 0;
     $('[data-cart-empty]').hidden = !empty; $('[data-cart-note]').hidden = empty; $('[data-order-form]').hidden = empty;
-    $('[data-order-items]').value = c.map(function (i) { return i.qty + ' x ' + (bySlug[i.slug] ? bySlug[i.slug].name : i.slug); }).join('; ');
+    $('[data-order-items]').value = c.map(function (i) { var p = bySlug[i.slug]; return i.qty + ' x ' + (p ? p.name + ' (' + money(p.price) + ')' : i.slug); }).join('; ') + (empty ? '' : ' | Subtotal ' + money(sub));
   }
+  function money(v) { return '$' + (v || 0).toFixed(2); }
 
   $$('[data-add]').forEach(function (b) {
     b.addEventListener('click', function () {
