@@ -585,3 +585,21 @@ h1, h2, h3 { line-height: 1.15; }
   .reel__phone { max-width: 300px; margin-inline: auto; order: 2; }
   .reel__copy { order: 1; } .reel__copy > p:not(.reel__kicker) { margin-inline: auto; } .reel__btns { justify-content: center; } .reel .swash { margin-inline: auto; }
 }
+/* Dior's words on each sauce */
+.about-sauce { padding-block: clamp(44px, 6vw, 72px); color: #fff; }
+.about-sauce--green { background: linear-gradient(140deg, #10261A, var(--green)); }
+.about-sauce--gold { background: linear-gradient(140deg, #4A2C0C, #B9780F); }
+.about-sauce--red { background: linear-gradient(140deg, #3A1512, var(--red)); }
+.about-sauce__in { display: grid; grid-template-columns: 160px 1fr; gap: clamp(22px, 4vw, 48px); align-items: center; max-width: 980px; }
+.about-sauce__fig { margin: 0; width: 160px; height: 160px; border-radius: 50%; overflow: hidden; border: 4px solid rgba(255, 255, 255, .85); box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+.about-sauce__fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.about-sauce__h { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin: 0 0 12px; color: #FFF3DF; }
+.about-sauce__q { margin: 0; }
+.about-sauce__q p { font-size: clamp(1.05rem, 1.8vw, 1.22rem); line-height: 1.7; margin: 0 0 14px; }
+.about-sauce__q p::before { content: '“'; } .about-sauce__q p::after { content: '”'; }
+.about-sauce__q footer { font-weight: 700; color: #F6DDB8; font-size: .95rem; }
+.about-sauce__made { font-weight: 400; opacity: .9; }
+@media (max-width: 620px) { .about-sauce__in { grid-template-columns: 1fr; text-align: center; } .about-sauce__fig { margin-inline: auto; width: 120px; height: 120px; } }
+.pair--text { justify-content: center; min-height: 140px; }
+.fact__care { margin-top: 10px !important; font-weight: 800; color: var(--red); font-size: .92rem; }
+.pair__photo { max-width: none; }

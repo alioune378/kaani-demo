@@ -48,11 +48,12 @@ PRODUCTS = [   # Senegal flag order: green, yellow, red (mildest to hottest)
         'short': 'Tangy Dijon habanero kick with a vibrant, zesty flavor and smooth heat.',
         'desc': 'A tangy, herb-bright sauce where Dijon meets habanero. Zesty, vibrant and smooth, with heat that builds without taking over.',
         'notes': 'Bright and tangy with fresh herbs, a mustard bite and smooth habanero warmth.',
-        'ingredients': 'Habanero peppers, cilantro, garlic, lemon, bell pepper and Dijon mustard.',
-        'use': 'Great on fish, chicken and sandwiches, or whisked with olive oil into a quick dressing.',
-        'pairings': [('Tacos', 'Tangy heat on fish, beef or chicken tacos.'),
-                     ('Chicken and rice', 'A meal-prep favorite: chicken, rice and a drizzle of Chanah.'),
-                     ('Burgers and wraps', 'Swap plain mustard for a tangy, spicy upgrade.')],
+        'ingredients': 'Habanero peppers, bell peppers, fresh garlic, onions, cilantro, Dijon mustard, lemon juice, vinegar, salt and spices.',
+        'use': 'Built to upgrade burgers, grilled steak, fried fish and all things veggies. Swap it for your everyday mustard.',
+        'about': "Named after my sister, who still makes the absolute best version of this Dijon-habanero Kaani (pepper) sauce back home. Built to upgrade burgers, grilled steak, fried fish, and all things veggies. Swap it for your everyday mustard.",
+        'pairings': [('Burgers', 'Swap it for your everyday mustard.', 'burger'),
+                     ('Grilled steak and fried fish', 'Built to upgrade your steak and fish nights.', None),
+                     ('All things veggies', 'A tangy kick for your vegetables.', None)],
     },
     {
         'slug': 'salma', 'line': 'kaani', 'name': 'Salma', 'tagline': 'Aromatic garlic heat punch',
@@ -61,11 +62,12 @@ PRODUCTS = [   # Senegal flag order: green, yellow, red (mildest to hottest)
         'short': 'Aromatic garlic heat punch with rich, savory depth and lively spice.',
         'desc': 'An aromatic, garlic-forward sauce with a lively punch of heat and rich, savory depth. Made for anyone who believes there is no such thing as too much garlic.',
         'notes': 'Garlic up front, a warm build of heat and a savory finish that rounds out every bite.',
-        'ingredients': 'Garlic-forward with hot peppers. The full ingredient list is on every bottle.',
-        'use': 'Spoon over eggs, shrimp, rice and roasted vegetables, or stir into a pan sauce at the end of cooking.',
-        'pairings': [('Garlic shrimp', 'Sauté shrimp in butter and finish with a spoonful of Salma.'),
-                     ('Eggs', 'A few drops wake up a quick breakfast.'),
-                     ('Rice bowls', 'Spoon over rice, chicken and greens.')],
+        'ingredients': 'Habanero peppers, cayenne powder, fresh garlic, onions, lemon juice, vinegar, salt and spices.',
+        'use': 'An everyday go-to for wings, pizza, chicken, baked fish and tacos. Drizzle on all meal prep.',
+        'about': "Named after my mom, who taught me this garlic-habanero Kaani (pepper) recipe. Growing up, she made tubs of it to share with our neighbors and every visitor who walked through our door. An everyday go-to for wings, pizza, chicken, baked fish, and tacos. Drizzle on all meal prep.",
+        'pairings': [('Wings and chicken', 'An everyday go-to for wings and chicken.', 'wings'),
+                     ('Pizza and tacos', 'Garlic heat for pizza night and taco night.', 'taco'),
+                     ('Meal prep', 'Drizzle on all meal prep, from baked fish to chicken and rice.', 'bowl')],
     },
     {
         'slug': 'diors-classic', 'line': 'kaani', 'name': "Dior's Classic", 'tagline': 'Zesty ginger fiery heat',
@@ -74,11 +76,12 @@ PRODUCTS = [   # Senegal flag order: green, yellow, red (mildest to hottest)
         'short': 'Zesty ginger fiery heat with a bold, balanced kick that lingers.',
         'desc': 'A bold, handcrafted sauce that delivers a vibrant kick of zesty ginger and deep, lingering heat. Rich, balanced and full of flavor for those who love it hot.',
         'notes': 'A bold, spicy profile with the bright warmth of ginger, a savory depth and a clean, fiery finish.',
-        'ingredients': 'Habanero peppers, fresh ginger, garlic, onion and lemon.',
-        'use': 'Drizzle, dip, marinate or cook with it to add zesty heat and rich, homemade flavor to your favorite meals.',
-        'pairings': [('Spicy wings', 'Toss hot wings in a spoonful right out of the oven.'),
-                     ('Burgers', 'Mix into mayo for a burger sauce with real fire.'),
-                     ('Tacos', 'A few drops on beef or chicken tacos.')],
+        'ingredients': 'Habanero peppers, sunflower oil, fresh ginger, lemon juice, salt and spices.',
+        'use': 'Bring the serious heat to ribs, pulled chicken, rice bowls, empanadas and eggs. A few drops go a long way.',
+        'about': "Named after myself, I created this fiery ginger-habanero Kaani (pepper) recipe completely by accident, fell in love with it, and couldn't keep up once my friends tasted it and kept asking for more. Bring the serious heat to ribs, pulled chicken, rice bowls, empanadas, and eggs. A few drops go a long way.",
+        'pairings': [('Ribs and pulled chicken', 'Bring the serious heat to barbecue night.', None),
+                     ('Rice bowls and empanadas', 'A few drops go a long way.', 'bowl'),
+                     ('Eggs', 'Wake up breakfast with real fire.', 'eggs')],
     },
 ]
 PRICE = 10.99            # confirmed by Dior (Dec 2026)
@@ -107,32 +110,31 @@ def accents(slug, cls='acc', items=None):
 THEMES = {'red': ('#8E1A1F', '#5E0F13'), 'gold': ('#E8A623', '#C17E0E'), 'green': ('#1F4A2C', '#12301C')}
 
 RECIPES = [
-    {'id': 'wings', 'title': 'Spicy oven wings', 'sauce': 'diors-classic', 'food': 'wings',
+    {'id': 'wings', 'title': 'Saucy oven wings', 'sauce': 'salma', 'food': 'wings',
      'steps': ['Season 2 lb of wings with salt, pepper and a little oil.',
                'Bake at 425°F for about 40 minutes, turning once, until crisp and cooked through.',
-               "Toss hot wings with 3 tablespoons of Dior's Classic and a squeeze of lemon."]},
+               "Toss hot wings with 3 tablespoons of Salma and a squeeze of lemon."]},
     {'id': 'shrimp', 'title': 'Garlic heat shrimp', 'sauce': 'salma', 'food': 'shrimp',
      'steps': ['Melt a tablespoon of butter in a hot pan.',
                'Add 1 lb of peeled shrimp and cook 2 minutes per side.',
                'Off the heat, stir in 2 tablespoons of Salma. Serve over rice.']},
-    {'id': 'tacos', 'title': 'Weeknight tacos', 'sauce': 'chanah', 'food': 'taco',
+    {'id': 'tacos', 'title': 'Weeknight tacos', 'sauce': 'salma', 'food': 'taco',
      'steps': ['Brown 1 lb of ground beef or chicken with onion, garlic and cumin.',
                'Warm tortillas and fill with the meat, lettuce, tomato and a little cheese.',
-               'Finish each taco with a drizzle of Chanah for a tangy, smooth heat.']},
-    {'id': 'burger', 'title': 'Fire burger sauce', 'sauce': 'diors-classic', 'food': 'burger',
-     'steps': ["Stir 1 tablespoon of Dior's Classic into 1/4 cup of mayo.",
-               'Grill your burgers and toast the buns.',
-               'Spread the sauce on both buns, then stack with lettuce, tomato and cheese.']},
-    {'id': 'bowl', 'title': 'Chicken and rice meal prep', 'sauce': 'chanah', 'food': 'bowl',
+               'Finish each taco with a drizzle of Salma.']},
+    {'id': 'burger', 'title': 'Tangy burger upgrade', 'sauce': 'chanah', 'food': 'burger',
+     'steps': ['Grill your burgers and toast the buns.',
+               'Skip the mustard: spread Chanah on the buns instead.',
+               'Stack with lettuce, tomato and cheese.']},
+    {'id': 'bowl', 'title': 'Fiery rice bowl', 'sauce': 'diors-classic', 'food': 'bowl',
      'steps': ['Grill or bake seasoned chicken breast and slice it.',
                'Divide over rice and greens in meal-prep containers.',
-               'Add a drizzle of Chanah to each bowl, or pack it on the side.']},
-    {'id': 'eggs', 'title': 'Salma breakfast eggs', 'sauce': 'salma', 'food': 'eggs',
+               "Add a few drops of Dior's Classic to each bowl. A few drops go a long way."]},
+    {'id': 'eggs', 'title': 'Fiery breakfast eggs', 'sauce': 'diors-classic', 'food': 'eggs',
      'steps': ['Fry two eggs in butter until the whites are set.',
                'Serve over toast or leftover rice.',
-               'Top with a few drops of Salma and fresh herbs.']},
+               "Top with a few drops of Dior's Classic."]},
 ]
-PAIR_FOOD = {'diors-classic': ['wings', 'burger', 'taco'], 'salma': ['shrimp', 'eggs', 'bowl'], 'chanah': ['taco', 'bowl', 'burger']}
 def photo(name):
     return (SITE / 'assets/img/photos' / (name + '.webp')).exists()
 def food_photo(name, alt, cls='fphoto'):
@@ -525,7 +527,7 @@ def build_product(p):
     ctx.depth = 2
     w, h = bottle_dims(p['img'])
     others = ''.join(flavor_card(o) for o in PRODUCTS if o is not p)
-    pair = ''.join(f'<li class="pair pair--{p["theme"]}">{(food_photo(f, "", "pair__photo") if photo(f) else food(f, "pair__food"))}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for (t, d), f in zip(p['pairings'], PAIR_FOOD[p['slug']]))
+    pair = ''.join(f'<li class="pair pair--{p["theme"]}{"" if f and photo(f) else " pair--text"}">{food_photo(f, "", "pair__photo") if f and photo(f) else ""}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, f in p['pairings'])
     body = f'''<section class="phero">
   <div class="phero__art phero__art--{p['theme']}"><span class="board board--p" aria-hidden="true"></span>{img(p['img'], p['name'] + ' by Kaani, 5.2 oz bottle', 'phero__bottle', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span>{accents(p['slug'], 'hpacc', HP_ACC[p['slug']])}</div>
   <div class="phero__copy">
@@ -545,11 +547,16 @@ def build_product(p):
 <section class="facts">
   <div class="wrap facts__grid">
     <div class="fact"><span class="fact__ico">{icon('notes', 40)}</span><div><h2>Tasting notes</h2><p>{e(p['notes'])}</p></div></div>
-    <div class="fact"><span class="fact__ico">{icon('ginger', 40)}</span><div><h2>Key ingredients</h2><p>{e(p['ingredients'])}</p></div></div>
-    <div class="fact"><span class="fact__ico">{icon('utensils', 40)}</span><div><h2>How to use it</h2><p>{e(p['use'])}</p></div></div>
+    <div class="fact"><span class="fact__ico">{icon('ginger', 40)}</span><div><h2>Ingredients</h2><p>{e(p['ingredients'])}</p></div></div>
+    <div class="fact"><span class="fact__ico">{icon('utensils', 40)}</span><div><h2>How to use it</h2><p>{e(p['use'])}</p><p class="fact__care">Shake well · Keep refrigerated</p></div></div>
   </div>
 </section>
-<section class="sec sec--paper"><div class="wrap">{heading('Suggested Pairings')}<ul class="pairs">{pair}</ul></div></section>
+<section class="about-sauce about-sauce--{p['theme']}" aria-labelledby="about-h"><div class="wrap about-sauce__in">
+  <figure class="about-sauce__fig"><img src="{rel('assets/img/dior-600.webp')}" width="600" height="750" alt="Dior" loading="lazy" decoding="async"></figure>
+  <div><h2 id="about-h" class="about-sauce__h">About {e(p['name'])}</h2>
+    <blockquote class="about-sauce__q"><p>{e(p['about'])}</p><footer>Dior, founder · <span class="about-sauce__made">Made in Columbus, Ohio</span></footer></blockquote></div>
+</div></section>
+<section class="sec sec--paper"><div class="wrap">{heading("Dior's Pairings")}<ul class="pairs">{pair}</ul></div></section>
 <section class="sec sec--cream"><div class="wrap">{heading('Other Flavors in the Kaani Collection')}<div class="flavs flavs--two">{others}</div></div></section>'''
     page(f'shop/{p["slug"]}/', f"{p['name']}: {p['tagline']} | Kaani Hot Sauce",
          f"Kaani {p['name']}, {p['heat_label'].lower()}: {p['short']}", body, active='shop/',
