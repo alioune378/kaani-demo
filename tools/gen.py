@@ -40,19 +40,19 @@ BRAND = {
 
 LINES = {'kaani': {'name': 'Kaani', 'kind': 'Hot sauces'}}
 
-PRODUCTS = [
+PRODUCTS = [   # Senegal flag order: green, yellow, red (mildest to hottest)
     {
-        'slug': 'diors-classic', 'line': 'kaani', 'name': "Dior's Classic", 'tagline': 'Zesty ginger fiery heat',
-        'heat': 3, 'heat_label': 'Very hot', 'family': 'Ginger', 'theme': 'red',
-        'img': 'bottle-diors-classic.webp', 'img_card': 'bottle-diors-classic-trio.webp',
-        'short': 'Zesty ginger fiery heat with a bold, balanced kick that lingers.',
-        'desc': 'A bold, handcrafted sauce that delivers a vibrant kick of zesty ginger and deep, lingering heat. Rich, balanced and full of flavor for those who love it hot.',
-        'notes': 'A bold, spicy profile with the bright warmth of ginger, a savory depth and a clean, fiery finish.',
-        'ingredients': 'Habanero peppers, fresh ginger, garlic, onion and lemon.',
-        'use': 'Drizzle, dip, marinate or cook with it to add zesty heat and rich, homemade flavor to your favorite meals.',
-        'pairings': [('Spicy wings', 'Toss hot wings in a spoonful right out of the oven.'),
-                     ('Burgers', 'Mix into mayo for a burger sauce with real fire.'),
-                     ('Tacos', 'A few drops on beef or chicken tacos.')],
+        'slug': 'chanah', 'line': 'kaani', 'name': 'Chanah', 'tagline': 'Tangy Dijon habanero kick',
+        'heat': 1, 'heat_label': 'Medium', 'family': 'Habanero', 'theme': 'green',
+        'img': 'bottle-chanah.webp', 'img_card': 'bottle-chanah.webp',
+        'short': 'Tangy Dijon habanero kick with a vibrant, zesty flavor and smooth heat.',
+        'desc': 'A tangy, herb-bright sauce where Dijon meets habanero. Zesty, vibrant and smooth, with heat that builds without taking over.',
+        'notes': 'Bright and tangy with fresh herbs, a mustard bite and smooth habanero warmth.',
+        'ingredients': 'Habanero peppers, cilantro, garlic, lemon, bell pepper and Dijon mustard.',
+        'use': 'Great on fish, chicken and sandwiches, or whisked with olive oil into a quick dressing.',
+        'pairings': [('Tacos', 'Tangy heat on fish, beef or chicken tacos.'),
+                     ('Chicken and rice', 'A meal-prep favorite: chicken, rice and a drizzle of Chanah.'),
+                     ('Burgers and wraps', 'Swap plain mustard for a tangy, spicy upgrade.')],
     },
     {
         'slug': 'salma', 'line': 'kaani', 'name': 'Salma', 'tagline': 'Aromatic garlic heat punch',
@@ -68,17 +68,17 @@ PRODUCTS = [
                      ('Rice bowls', 'Spoon over rice, chicken and greens.')],
     },
     {
-        'slug': 'chanah', 'line': 'kaani', 'name': 'Chanah', 'tagline': 'Tangy Dijon habanero kick',
-        'heat': 1, 'heat_label': 'Medium', 'family': 'Habanero', 'theme': 'green',
-        'img': 'bottle-chanah.webp', 'img_card': 'bottle-chanah.webp',
-        'short': 'Tangy Dijon habanero kick with a vibrant, zesty flavor and smooth heat.',
-        'desc': 'A tangy, herb-bright sauce where Dijon meets habanero. Zesty, vibrant and smooth, with heat that builds without taking over.',
-        'notes': 'Bright and tangy with fresh herbs, a mustard bite and smooth habanero warmth.',
-        'ingredients': 'Habanero peppers, cilantro, garlic, lemon, bell pepper and Dijon mustard.',
-        'use': 'Great on fish, chicken and sandwiches, or whisked with olive oil into a quick dressing.',
-        'pairings': [('Tacos', 'Tangy heat on fish, beef or chicken tacos.'),
-                     ('Chicken and rice', 'A meal-prep favorite: chicken, rice and a drizzle of Chanah.'),
-                     ('Burgers and wraps', 'Swap plain mustard for a tangy, spicy upgrade.')],
+        'slug': 'diors-classic', 'line': 'kaani', 'name': "Dior's Classic", 'tagline': 'Zesty ginger fiery heat',
+        'heat': 3, 'heat_label': 'Very hot', 'family': 'Ginger', 'theme': 'red',
+        'img': 'bottle-diors-classic.webp', 'img_card': 'bottle-diors-classic-trio.webp',
+        'short': 'Zesty ginger fiery heat with a bold, balanced kick that lingers.',
+        'desc': 'A bold, handcrafted sauce that delivers a vibrant kick of zesty ginger and deep, lingering heat. Rich, balanced and full of flavor for those who love it hot.',
+        'notes': 'A bold, spicy profile with the bright warmth of ginger, a savory depth and a clean, fiery finish.',
+        'ingredients': 'Habanero peppers, fresh ginger, garlic, onion and lemon.',
+        'use': 'Drizzle, dip, marinate or cook with it to add zesty heat and rich, homemade flavor to your favorite meals.',
+        'pairings': [('Spicy wings', 'Toss hot wings in a spoonful right out of the oven.'),
+                     ('Burgers', 'Mix into mayo for a burger sauce with real fire.'),
+                     ('Tacos', 'A few drops on beef or chicken tacos.')],
     },
 ]
 PRICE = 10.99            # confirmed by Dior (Dec 2026)
@@ -314,7 +314,7 @@ def page(path, title, desc, body, active=None, schema=''):
     ctx.depth = None if path == '404.html' else path.count('/')
     css, js = ver('assets/css/site.css'), ver('assets/js/site.js')
     data = json.dumps([{k: p[k] for k in ('slug', 'name', 'tagline', 'heat', 'heat_label', 'family', 'img_card', 'line', 'price')} for p in PRODUCTS]
-                      + [{'slug': 'trio', 'name': 'Kaani Trio Pack', 'tagline': "Dior's Classic, Salma and Chanah", 'heat': 0, 'heat_label': 'All three', 'family': 'Bundle', 'img_card': 'bottles-trio.webp', 'line': 'kaani', 'price': TRIO_PRICE}])
+                      + [{'slug': 'trio', 'name': 'Kaani Trio Pack', 'tagline': "Chanah, Salma and Dior's Classic", 'heat': 0, 'heat_label': 'All three', 'family': 'Bundle', 'img_card': 'bottles-trio.webp', 'line': 'kaani', 'price': TRIO_PRICE}])
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -357,7 +357,7 @@ def ld(obj):
     return '\n<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 # ------------------------------------------------------------------ sections
-def hero(title, sub, cta_label, cta_href, bottles='bottles-trio.webp', h1=True, alt="Kaani Dior's Classic, Salma and Chanah sauce bottles"):
+def hero(title, sub, cta_label, cta_href, bottles='bottles-trio.webp', h1=True, alt="Kaani Chanah, Salma and Dior's Classic sauce bottles"):
     w, h = bottle_dims(bottles)
     tag = 'h1' if h1 else 'p'
     return f'''<section class="hero">
@@ -411,7 +411,7 @@ def trio_band():
     <div class="trio__card">
       <div class="trio__copy">
         <h2 id="trio-h" class="trio__title">The Kaani Trio Pack</h2>
-        <p>Experience the full flavor journey: Dior's Classic, Salma and Chanah in one bundle.</p>
+        <p>Experience the full flavor journey: Chanah, Salma and Dior's Classic in one bundle.</p>
         <ul class="trio__feats">
           <li>{icon('flame', 26)}<span>Three signature flavors</span></li>
           <li>{icon('leaf', 26)}<span>Handcrafted quality</span></li>
@@ -485,7 +485,7 @@ def build_home():
 </section>
 {cta_band()}'''
     page('', "Kaani by Dior's Homemade | Handcrafted Hot Sauces",
-         "Kaani handcrafted hot sauces by Dior's Homemade: Dior's Classic, Salma and Chanah. Bold homemade flavor made with real ingredients.",
+         "Kaani handcrafted hot sauces by Dior's Homemade: Chanah, Salma and Dior's Classic. Bold homemade flavor made with real ingredients.",
          body, active='', schema=ld({'@context': 'https://schema.org', '@type': 'Organization', 'name': BRAND['company'], 'brand': 'Kaani',
              'url': BASE_URL + '/', 'logo': BASE_URL + '/assets/img/kaani-logo-red.png', 'email': BRAND['email'],
              'telephone': BRAND['tel'], 'sameAs': [BRAND['instagram'], BRAND['tiktok']]}))
@@ -501,7 +501,7 @@ def build_shop():
 </section>
 {trio_band()}'''
     page('shop/', "Shop Kaani Hot Sauces | Dior's Homemade",
-         "Shop Kaani hot sauces: Dior's Classic (very hot), Salma (hot) and Chanah (medium), plus the Kaani Trio Pack.", body, active='shop/')
+         "Shop Kaani hot sauces: Chanah (medium), Salma (hot) and Dior's Classic (very hot), plus the Kaani Trio Pack.", body, active='shop/')
 
 def build_product(p):
     ctx.depth = 2
@@ -550,7 +550,7 @@ def build_flavors():
 <section class="sec sec--paper"><div class="wrap">{heading('Heat guide')}
   <div class="table-wrap"><table class="heat-table"><thead><tr><th scope="col">Sauce</th><th scope="col">Heat</th><th scope="col">Flavor</th><th scope="col">Key ingredients</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
 {cta_band()}'''
-    page('flavors/', "Kaani Flavors and Heat Guide | Dior's Homemade", "Compare Kaani's three hot sauces by heat and flavor: Dior's Classic, Salma and Chanah.", body, active='flavors/')
+    page('flavors/', "Kaani Flavors and Heat Guide | Dior's Homemade", "Compare Kaani's three hot sauces by heat and flavor: Chanah, Salma and Dior's Classic.", body, active='flavors/')
 
 def build_story():
     ctx.depth = 1
@@ -564,7 +564,7 @@ def build_story():
   <div class="story__copy">
     {img('kaani-logo-red.png', '', 'story__logo', *bottle_dims('kaani-logo-red.png'))}
     <p class="lead">{e(STORY_SHORT)}</p>
-    <p>Every bottle starts in Dior's kitchen, with whole peppers, fresh ginger, garlic, herbs and citrus. Each sauce has its own personality, from the fiery ginger of Dior's Classic to the garlic punch of Salma and the tangy Dijon kick of Chanah.</p>
+    <p>Every bottle starts in Dior's kitchen, with whole peppers, fresh ginger, garlic, herbs and citrus. Each sauce has its own personality, from the tangy Dijon kick of Chanah to the garlic punch of Salma and the fiery ginger of Dior's Classic.</p>
     {btn('Shop the sauces', rel('shop/'), 'red')}
   </div></div></section>
 <section class="sec sec--paper"><div class="wrap">{heading('What goes into every bottle')}<ul class="vals">{v}</ul></div></section>
