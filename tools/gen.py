@@ -68,15 +68,22 @@ TRIO_PRICE = 29.99
 for _p in PRODUCTS: _p['price'] = PRICE
 BY_SLUG = {p['slug']: p for p in PRODUCTS}
 def money(v): return f'${v:,.2f}'
-ACCENTS = {   # decorative ingredient illustrations per sauce (assets/img/accents/*.svg)
-    'diors-classic': [('ginger', 46, 0, 0, -6), ('chili', 54, 34, 4, 8), ('chili', 40, 52, 16, -14)],
-    'salma': [('garlic', 30, 6, 0, 0), ('garlic', 24, 30, 2, 10), ('clove', 18, 54, 4, -20), ('herb', 26, 68, -10, 0)],
-    'chanah': [('habanero', 26, 4, 0, -10), ('habanero', 22, 26, 6, 12), ('seeds', 34, 46, 2, 0), ('herb', 26, 72, -10, 0)],
+ACCENTS = {   # real ingredient cutouts per sauce (assets/img/ingredients/*.webp): (file, width%, left%, bottom%, rotation)
+    'diors-classic': [('ginger', 58, 0, 0, -4), ('red-pepper', 46, 52, 8, -12)],
+    'salma': [('garlic-bulb', 44, 10, 0, 0), ('garlic-clove', 26, 56, 2, -14)],
+    'chanah': [('habanero-bowl', 46, 40, -6, 0), ('garlic-clove-2', 22, 14, 2, 12)],
 }
-def accents(slug, cls='acc'):
+HP_ACC = {   # product hero: ingredients beside the bottle, never over the label
+    'diors-classic': [('ginger', 26, -2, 0, -4), ('red-pepper', 20, 78, 2, -12), ('chili-long', 14, 66, 0, 10)],
+    'salma': [('garlic-bulb', 22, 0, 0, 0), ('garlic-clove', 11, 20, 0, -14), ('garlic-clove-2', 9, 82, 2, 12)],
+    'chanah': [('habanero-bowl', 24, 76, -4, 0), ('garlic-clove-2', 10, 6, 2, 12)],
+}
+HERO_ACC = [('garlic-bulb', 12, -9, 0, 0), ('ginger', 15, 1, 0, 4), ('garlic-clove', 6, -1, 0, -18),
+            ('red-pepper', 11, 86, 1, -10), ('chili-long', 10, 95, 0, 8), ('red-pepper-2', 7, 90, 10, 14)]
+def accents(slug, cls='acc', items=None):
     out = []
-    for name, w, left, bottom, rot in ACCENTS[slug]:
-        out.append(f'<img src="{rel("assets/img/accents/" + name + ".svg")}" alt="" class="{cls}__i" style="width:{w}%;left:{left}%;bottom:{bottom}%;transform:rotate({rot}deg)" loading="lazy">')
+    for name, w, left, bottom, rot in (items or ACCENTS[slug]):
+        out.append(f'<img src="{rel("assets/img/ingredients/" + name + ".webp")}" alt="" class="{cls}__i" style="width:{w}%;left:{left}%;bottom:{bottom}%;transform:rotate({rot}deg)" loading="lazy" decoding="async">')
     return f'<span class="{cls}" aria-hidden="true">{"".join(out)}</span>'
 
 THEMES = {'red': ('#8E1A1F', '#5E0F13'), 'gold': ('#E8A623', '#C17E0E'), 'green': ('#1F4A2C', '#12301C')}
@@ -114,6 +121,7 @@ def food_photo(name, alt, cls='fphoto'):
     return (f'<img src="{rel("assets/img/photos/" + name + "-800.webp")}" srcset="{rel("assets/img/photos/" + name + "-800.webp")} 800w, '
             f'{rel("assets/img/photos/" + name + ".webp")} 1600w" sizes="(max-width: 860px) 50vw, 400px" alt="{e(alt)}" class="{cls}" loading="lazy" decoding="async">')
 def food(name, cls='food'):
+    return ''
     return f'<img src="{rel("assets/img/food/" + name + ".svg")}" alt="" class="{cls}" width="200" height="140" loading="lazy" decoding="async">'
 
 # ------------------------------------------------------------------ helpers
@@ -298,10 +306,8 @@ def hero(title, sub, cta_label, cta_href, bottles='bottles-trio.webp', h1=True, 
       {btn(cta_label, cta_href)}
     </div>
     <div class="hero__art"><span class="board" aria-hidden="true"></span>
-      <img src="{rel('assets/img/accents/herb.svg')}" alt="" class="hacc hacc--herb" aria-hidden="true">
       {img(bottles, alt, 'hero__bottles', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span>
-      <span class="hacc-row hacc-row--l" aria-hidden="true"><img src="{rel('assets/img/accents/garlic.svg')}" alt="" class="hacc hacc--garlic"><img src="{rel('assets/img/accents/clove.svg')}" alt="" class="hacc hacc--clove"><img src="{rel('assets/img/accents/ginger.svg')}" alt="" class="hacc hacc--ginger"></span>
-      <span class="hacc-row hacc-row--r" aria-hidden="true"><img src="{rel('assets/img/accents/chili.svg')}" alt="" class="hacc hacc--chili"><img src="{rel('assets/img/accents/habanero.svg')}" alt="" class="hacc hacc--hab"><img src="{rel('assets/img/accents/habanero.svg')}" alt="" class="hacc hacc--hab2"><img src="{rel('assets/img/accents/peppercorns.svg')}" alt="" class="hacc hacc--pc"></span>
+      {accents('', 'hacc2', HERO_ACC)}
     </div>
   </div>
 </section>'''
@@ -439,7 +445,7 @@ def build_product(p):
     others = ''.join(flavor_card(o) for o in PRODUCTS if o is not p)
     pair = ''.join(f'<li class="pair pair--{p["theme"]}">{(food_photo(f, "", "pair__photo") if photo(f) else food(f, "pair__food"))}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for (t, d), f in zip(p['pairings'], PAIR_FOOD[p['slug']]))
     body = f'''<section class="phero">
-  <div class="phero__art phero__art--{p['theme']}"><span class="board board--p" aria-hidden="true"></span>{img(p['img'], p['name'] + ' by Kaani, 5.2 oz bottle', 'phero__bottle', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span>{accents(p['slug'], 'hpacc')}</div>
+  <div class="phero__art phero__art--{p['theme']}"><span class="board board--p" aria-hidden="true"></span>{img(p['img'], p['name'] + ' by Kaani, 5.2 oz bottle', 'phero__bottle', w, h, eager=True)}<span class="hero__shadow" aria-hidden="true"></span>{accents(p['slug'], 'hpacc', HP_ACC[p['slug']])}</div>
   <div class="phero__copy">
     <p class="phero__brand"><span class="rule" aria-hidden="true"></span>KAANI <span>by Dior's Homemade</span><span class="rule" aria-hidden="true"></span></p>
     <h1 class="phero__name">{e(p['name'])}</h1>

@@ -506,3 +506,20 @@ h1, h2, h3 { line-height: 1.15; }
 .story-band__photo--food { margin: 0; position: relative; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3; }
 .story-band__photo--food img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .story-band__photo--food figcaption { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: .75rem; padding: 3px 9px; border-radius: 99px; }
+
+/* real ingredient cutouts */
+.hacc2 { position: absolute; left: 0; right: 0; bottom: 6px; height: 120px; z-index: 2; pointer-events: none; }
+.hacc2__i, .facc__i, .pacc__i, .hpacc__i { position: absolute; height: auto; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .45)); }
+.facc { width: 150px; height: 70px; right: -14px; bottom: -18px; }
+.pacc { width: 130px; height: 62px; }
+.hpacc { width: 360px; height: 110px; }
+@media (max-width: 620px) { .facc { width: 116px; height: 56px; } .hpacc { width: 270px; height: 84px; } }
+@media (max-width: 520px) { .hacc2 { height: 90px; bottom: 4px; } }
+.hpacc { width: 96%; max-width: 560px; height: 140px; }
+@media (max-width: 620px) { .hpacc { width: 96%; height: 100px; } }
+.flav__go { z-index: 3; }
+.facc { right: 46px; bottom: -20px; }
+.hacc2 { left: 4%; right: 4%; }
+@media (max-width: 520px) { .facc { right: 40px; } .hacc2 { left: 0; right: 0; } }
+.facc { right: -6px; bottom: -30px; width: 130px; height: 62px; }
+@media (max-width: 520px) { .facc { right: -6px; bottom: -30px; width: 110px; height: 52px; } }

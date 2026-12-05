@@ -17,3 +17,8 @@ run `python3 tools/import_photos.py <folder>` then `python3 tools/gen.py`.
 | photos/burger.webp | burger | unverified, replace |
 | photos/bowl.webp | chicken and rice | unverified, replace |
 | photos/eggs.webp | fried eggs | unverified, replace |
+
+## Ingredient cutouts: replace before launch
+site/assets/img/ingredients/*.webp (garlic, ginger, red peppers, chilis, habanero bowl) were cut out
+from photos supplied for the demo (web images, license NOT verified). Replace with licensed or
+Dior's own ingredient photos before the site goes public.

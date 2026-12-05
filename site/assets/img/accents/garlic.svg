@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 104"><defs><radialGradient id="g" cx=".38" cy=".35" r=".8"><stop offset="0" stop-color="#FFFDF7"/><stop offset=".6" stop-color="#F1E6D2"/><stop offset="1" stop-color="#CDB894"/></radialGradient></defs>
-<path d="M50 10c4 12 34 24 36 50 2 22-16 34-36 34S12 82 14 60c2-26 32-38 36-50Z" fill="url(#g)"/>
-<path d="M50 14c-8 16-18 30-18 50 0 14 8 26 18 30M50 14c8 16 18 30 18 50 0 14-8 26-18 30M50 16v76" fill="none" stroke="#C9B28C" stroke-width="2" opacity=".8"/>
-<path d="M30 46c-3 10-2 22 4 32M70 46c3 10 2 22-4 32" fill="none" stroke="#B99BB5" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>
-<path d="M44 94c-2 4-6 6-8 8M50 94v8M56 94c2 4 6 6 8 8" stroke="#BFA77F" stroke-width="2" stroke-linecap="round"/>
-<path d="M46 12c1-4 2-7 4-10 2 3 3 6 4 10" fill="#E4D6BE"/></svg>
