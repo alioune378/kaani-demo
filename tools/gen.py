@@ -473,7 +473,7 @@ def build_home():
     <div class="story-band__copy"><h2 id="story-h" class="script-h">Our Story</h2>
       <p>{e(STORY_SHORT)}</p>
       <a class="text-link" href="{rel('story/')}">Learn more{icon('arrow', 16)}</a></div>
-    {('<figure class="story-band__photo story-band__photo--food">' + food_photo('wings', 'Spicy wings, serving suggestion', '') + '<figcaption>Serving suggestion</figcaption></figure>') if photo('wings') else '<div class="story-band__photo story-band__photo--studio"><span class="board board--s" aria-hidden="true"></span>' + img('bottles-trio.webp', "The three Kaani sauce bottles", 'story-band__bottles', *bottle_dims('bottles-trio.webp')) + '</div>'}
+    <div class="story-band__photo"><figure class="owner-photo"><img src="{rel('assets/img/dior-600.webp')}" srcset="{rel('assets/img/dior-600.webp')} 600w, {rel('assets/img/dior.webp')} 1000w" sizes="(max-width: 860px) 90vw, 440px" width="1000" height="1251" alt="Dior, founder of Dior's Homemade" loading="lazy" decoding="async"><figcaption>Dior, founder of Dior's Homemade</figcaption></figure></div>
   </div>
 </section>
 <section class="sec sec--paper" aria-labelledby="rec-h">
@@ -560,7 +560,7 @@ def build_story():
     v = ''.join(f'<li><span class="val__ico">{icon(i, 30)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in vals)
     body = f'''<section class="page-hero"><div class="wrap"><h1 class="page-hero__title">Our Story</h1>{SWASH}<p>Homemade flavor, bottled with care.</p></div></section>
 <section class="sec sec--cream"><div class="wrap story">
-  <div class="story__photo story__photo--studio"><span class="board board--s" aria-hidden="true"></span>{img('bottles-trio.webp', "Dior's Classic, Salma and Chanah bottles standing together", 'story-band__bottles', *bottle_dims('bottles-trio.webp'))}</div>
+  <div class="story__photo"><figure class="owner-photo"><img src="{rel('assets/img/dior-600.webp')}" srcset="{rel('assets/img/dior-600.webp')} 600w, {rel('assets/img/dior.webp')} 1000w" sizes="(max-width: 860px) 90vw, 440px" width="1000" height="1251" alt="Dior, founder of Dior's Homemade" loading="lazy" decoding="async"><figcaption>Dior, founder of Dior's Homemade</figcaption></figure></div>
   <div class="story__copy">
     {img('kaani-logo-red.png', '', 'story__logo', *bottle_dims('kaani-logo-red.png'))}
     <p class="lead">{e(STORY_SHORT)}</p>
