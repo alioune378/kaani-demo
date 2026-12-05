@@ -438,6 +438,23 @@ def recipe_tiles(compact=True):
   <span class="rtile__go" aria-hidden="true">{icon('arrow', 18)}</span></a>''')
     return ''.join(out)
 
+def reel_section():
+    return f'''<section class="reel" aria-labelledby="reel-h">
+  <div class="wrap reel__in">
+    <div class="reel__phone"><video class="reel__video" controls playsinline preload="none" poster="{rel('assets/video/kaani-reel-poster.webp')}" width="720" height="1280" aria-describedby="reel-desc">
+      <source src="{rel('assets/video/kaani-reel.mp4')}" type="video/mp4">
+      <source src="{rel('assets/video/kaani-reel.webm')}" type="video/webm">
+      <a href="{rel('assets/video/kaani-reel.mp4')}">Watch the Kaani video</a></video></div>
+    <div class="reel__copy">
+      <p class="reel__kicker">From Dior's kitchen</p>
+      <h2 id="reel-h" class="reel__title">Watch how Kaani is made</h2>{SWASH}
+      <p id="reel-desc">Fresh peppers, ginger, garlic and citrus, blended in small batches and bottled by hand. Meet Dior and the three sauces she makes.</p>
+      <div class="reel__btns">{btn('Shop the sauces', rel('shop/'), 'gold')}
+        <a class="text-link text-link--light" href="{BRAND['instagram']}" rel="noopener" target="_blank">More on Instagram {BRAND['ig_handle']}{icon('arrow', 16)}</a></div>
+    </div>
+  </div>
+</section>'''
+
 def cta_band():
     return f'''<section class="cta">
   <div class="wrap cta__in">
@@ -467,6 +484,7 @@ def build_home():
     <div class="flavs">{flav}</div></div>
 </section>
 {trio_band()}
+{reel_section()}
 <section class="story-band" aria-labelledby="story-h">
   <div class="wrap story-band__in">
     <div class="story-band__logo">{img('kaani-logo-red.png', "Kaani by Dior's Homemade", '', *bottle_dims('kaani-logo-red.png'))}</div>
@@ -567,6 +585,7 @@ def build_story():
     <p>Every bottle starts in Dior's kitchen, with whole peppers, fresh ginger, garlic, herbs and citrus. Each sauce has its own personality, from the tangy Dijon kick of Chanah to the garlic punch of Salma and the fiery ginger of Dior's Classic.</p>
     {btn('Shop the sauces', rel('shop/'), 'red')}
   </div></div></section>
+{reel_section()}
 <section class="sec sec--paper"><div class="wrap">{heading('What goes into every bottle')}<ul class="vals">{v}</ul></div></section>
 {cta_band()}'''
     page('story/', "Our Story | Kaani by Dior's Homemade", "The story behind Kaani handcrafted hot sauces by Dior's Homemade.", body, active='story/')

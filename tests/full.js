@@ -91,6 +91,10 @@ for(const [w,h,tag] of [[390,844,'mobile'],[820,1180,'tablet'],[1440,900,'deskto
  await p.goto(B); await p.click('[data-search-open]'); await p.fill('[data-search-input]','ginger'); ok((await p.textContent('[data-search-results]')).includes("Dior's Classic"),`${tag}: search`);
  ok(!errs.length,`${tag}: no JS errors ${errs}`); await p.close();
 }
+// 2b. brand video plays (home + story)
+for(const u of ['','story/']){const p=await b.newPage(); await p.goto(B+u);
+ const r=await p.evaluate(async()=>{const v=document.querySelector('.reel__video'); if(!v) return null; v.muted=true; try{await v.play()}catch(e){return 'err'} await new Promise(r=>setTimeout(r,1200)); return [v.currentTime, v.videoWidth, v.getAttribute('preload'), !!v.getAttribute('poster')];});
+ ok(r && r[0]>0.3 && r[1]===720 && r[2]==='none' && r[3], `/${u} brand video plays (preload none, poster) ${JSON.stringify(r)}`); await p.close();}
 // 3. weight
 {const p=await b.newPage({viewport:{width:390,height:844}}); let bytes=0; p.on('response',async r=>{if(r.url().startsWith(B)){try{bytes+=(await r.body()).length}catch(e){}}});
  const t0=Date.now(); await p.goto(B,{waitUntil:'load'}); notes.push(`home (mobile, first screen) local bytes: ${(bytes/1024).toFixed(0)} KB, load ${Date.now()-t0} ms`);}
