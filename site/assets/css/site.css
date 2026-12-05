@@ -562,3 +562,6 @@ h1, h2, h3 { line-height: 1.15; }
 .cart-sum__total dt { font-weight: 900; }
 .cart-sum__total dd { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 1.4rem; color: var(--red); }
 .phero__ship { margin: -12px 0 20px; font-size: .92rem; color: var(--muted); }
+.social { list-style: none; padding: 0; margin: 14px 0 0; display: flex; gap: 10px; }
+.social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(243, 231, 214, .3); color: #F3E7D6; }
+.social a:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); }

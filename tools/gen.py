@@ -28,6 +28,10 @@ COUNTRIES = [('US', 'United States', 'US'), ('CA', 'Canada', 'INTL')] + [(c, n, 
 US_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
 
 BRAND = {
+    'phone': '+1 (740) 956-3960', 'tel': '+17409563960',
+    'whatsapp': 'https://wa.me/17409563960',
+    'instagram': 'https://www.instagram.com/diorskaani/', 'ig_handle': '@diorskaani',
+    'tiktok': 'https://www.tiktok.com/@diorskaani',
     'company': "Dior's Homemade LLC",
     'domain': 'diorshomemade.com',
     'email': 'dior@diorshomemade.com',
@@ -143,6 +147,10 @@ def ver(path):
     return hashlib.md5((SITE / path).read_bytes()).hexdigest()[:8]
 
 ICONS = {
+    'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+    'whatsapp': '<path d="M4 20l1.3-4A8 8 0 1 1 8.4 19Z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-1.9Z"/>',
+    'instagram': '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>',
+    'tiktok': '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.3 5 4.5"/>',
     'search': '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     'cart': '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
     'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -226,7 +234,12 @@ def footer():
     <div><h2 class="ftr__h">Explore</h2><ul class="ftr__list">{nav}</ul></div>
     <div><h2 class="ftr__h">Contact</h2><ul class="ftr__list">
       <li><a href="mailto:{BRAND['orders']}">{BRAND['orders']}</a><span>Orders</span></li>
-      <li><a href="mailto:{BRAND['email']}">{BRAND['email']}</a><span>Everything else</span></li></ul></div>
+      <li><a href="mailto:{BRAND['email']}">{BRAND['email']}</a><span>Everything else</span></li>
+      <li><a href="tel:{BRAND['tel']}">{BRAND['phone']}</a><span>Call or text</span></li></ul>
+      <ul class="social" aria-label="Kaani on social media">
+        <li><a href="{BRAND['whatsapp']}" rel="noopener" target="_blank" aria-label="WhatsApp">{icon('whatsapp', 22)}</a></li>
+        <li><a href="{BRAND['instagram']}" rel="noopener" target="_blank" aria-label="Instagram {BRAND['ig_handle']}">{icon('instagram', 22)}</a></li>
+        <li><a href="{BRAND['tiktok']}" rel="noopener" target="_blank" aria-label="TikTok {BRAND['ig_handle']}">{icon('tiktok', 22)}</a></li></ul></div>
   </div>
   <div class="wrap ftr__base">
     <p>© 2026 {e(BRAND['company'])}. All rights reserved.</p>
@@ -474,7 +487,8 @@ def build_home():
     page('', "Kaani by Dior's Homemade | Handcrafted Hot Sauces",
          "Kaani handcrafted hot sauces by Dior's Homemade: Dior's Classic, Salma and Chanah. Bold homemade flavor made with real ingredients.",
          body, active='', schema=ld({'@context': 'https://schema.org', '@type': 'Organization', 'name': BRAND['company'], 'brand': 'Kaani',
-             'url': BASE_URL + '/', 'logo': BASE_URL + '/assets/img/kaani-logo-red.png', 'email': BRAND['email']}))
+             'url': BASE_URL + '/', 'logo': BASE_URL + '/assets/img/kaani-logo-red.png', 'email': BRAND['email'],
+             'telephone': BRAND['tel'], 'sameAs': [BRAND['instagram'], BRAND['tiktok']]}))
 
 def build_shop():
     ctx.depth = 1
@@ -583,6 +597,9 @@ def build_contact():
   <div class="contact__info">
     <div class="cinfo">{icon('mail', 26)}<div><h2>Orders</h2><a href="mailto:{BRAND['orders']}">{BRAND['orders']}</a></div></div>
     <div class="cinfo">{icon('mail', 26)}<div><h2>Everything else</h2><a href="mailto:{BRAND['email']}">{BRAND['email']}</a></div></div>
+    <div class="cinfo">{icon('phone', 26)}<div><h2>Phone</h2><a href="tel:{BRAND['tel']}">{BRAND['phone']}</a></div></div>
+    <div class="cinfo">{icon('whatsapp', 26)}<div><h2>WhatsApp</h2><a href="{BRAND['whatsapp']}" rel="noopener" target="_blank">Message us on WhatsApp</a></div></div>
+    <div class="cinfo">{icon('instagram', 26)}<div><h2>Follow Kaani</h2><a href="{BRAND['instagram']}" rel="noopener" target="_blank">Instagram {BRAND['ig_handle']}</a><br><a href="{BRAND['tiktok']}" rel="noopener" target="_blank">TikTok {BRAND['ig_handle']}</a></div></div>
     {img('kaani-logo-red.png', '', 'contact__logo', *bottle_dims('kaani-logo-red.png'))}
   </div>
   <form class="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="company_website" data-contact-form>
