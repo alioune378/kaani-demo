@@ -51,12 +51,12 @@ for(const [w,h,tag] of [[390,844,'mobile'],[820,1180,'tablet'],[1440,900,'deskto
  await p.goto(B+'shop/chanah/'); await p.click('[data-qty-inc]'); await p.click('[data-qty-inc]'); await p.click('[data-add="chanah"][data-with-qty]');
  ok(await p.textContent('[data-cart-count]')==='4',`${tag}: product page qty 3 added`);
  await p.goto(B+'shop/'); await p.click('[data-add="diors-classic"]'); await p.click('[data-cart-open]'); await p.waitForTimeout(300);
- ok(await p.textContent('[data-cart-subtotal]')==='$73.95',`${tag}: subtotal 29.99+3x10.99+10.99 = $73.95 (${await p.textContent('[data-cart-subtotal]')})`);
+ ok(await p.textContent('[data-cart-subtotal]')==='$68.95',`${tag}: subtotal 24.99+3x10.99+10.99 = $68.95 (${await p.textContent('[data-cart-subtotal]')})`);
  // qty +/- and remove
  
- await p.click('[aria-label="Decrease Chanah"]'); ok(await p.textContent('[data-cart-subtotal]')==='$62.96',`${tag}: decrease updates subtotal`);
- await p.click('[aria-label="Remove Dior\'s Classic"]'); ok(await p.$$eval('.cart-item',e=>e.length)===2 && await p.textContent('[data-cart-subtotal]')==='$51.97',`${tag}: remove updates lines + subtotal`);
- await p.fill('[aria-label="Chanah quantity"]','4'); await p.dispatchEvent('[aria-label="Chanah quantity"]','change'); ok(await p.textContent('[data-cart-subtotal]')==='$73.95',`${tag}: typed qty updates subtotal`);
+ await p.click('[aria-label="Decrease Chanah"]'); ok(await p.textContent('[data-cart-subtotal]')==='$57.96',`${tag}: decrease updates subtotal`);
+ await p.click('[aria-label="Remove Dior\'s Classic"]'); ok(await p.$$eval('.cart-item',e=>e.length)===2 && await p.textContent('[data-cart-subtotal]')==='$46.97',`${tag}: remove updates lines + subtotal`);
+ await p.fill('[aria-label="Chanah quantity"]','4'); await p.dispatchEvent('[aria-label="Chanah quantity"]','change'); ok(await p.textContent('[data-cart-subtotal]')==='$68.95',`${tag}: typed qty updates subtotal`);
  // shipping requires address
  await p.fill('#o-name','Test Buyer'); await p.fill('#o-email','buyer@example.com');
  ok(await p.isVisible('#o-street'),`${tag}: address shown for shipping`);
@@ -65,7 +65,7 @@ for(const [w,h,tag] of [[390,844,'mobile'],[820,1180,'tablet'],[1440,900,'deskto
  await p.click('[data-order-form] [type=submit]'); await p.waitForTimeout(200); ok(posts.length===0,`${tag}: bad ZIP rejected`);
  await p.fill('#o-zip','43215'); await p.click('[data-order-form] [type=submit]'); await p.waitForTimeout(600);
  const d=posts[0]||new URLSearchParams();
- ok(d.get('form-name')==='order-request' && /4 x Chanah/.test(d.get('items')) && /Trio/.test(d.get('items')) && d.get('subtotal')==='$73.95',`${tag}: payload items + subtotal (${d.get('items')} | ${d.get('subtotal')})`);
+ ok(d.get('form-name')==='order-request' && /4 x Chanah/.test(d.get('items')) && /Trio/.test(d.get('items')) && d.get('subtotal')==='$68.95',`${tag}: payload items + subtotal (${d.get('items')} | ${d.get('subtotal')})`);
  ok(d.get('address_street')==='123 Main St'&&d.get('address_state')==='OH'&&d.get('address_zip')==='43215'&&d.get('delivery')==='Shipping',`${tag}: payload address`);
  ok(await p.isVisible('[data-order-done]') && /Order request sent/.test(await p.textContent('[data-order-done]')) && /Columbus/.test(await p.textContent('[data-order-done]')),`${tag}: confirmation with summary + address`);
  ok(await p.isHidden('[data-cart-count]'),`${tag}: cart cleared after order`);

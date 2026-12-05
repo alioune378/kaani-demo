@@ -69,8 +69,8 @@ PRODUCTS = [
                      ('Burgers and wraps', 'Swap plain mustard for a tangy, spicy upgrade.')],
     },
 ]
-PRICE = 10.99            # demo prices: confirm with Dior before launch
-TRIO_PRICE = 29.99
+PRICE = 10.99            # confirmed by Dior (Dec 2026)
+TRIO_PRICE = 24.99
 for _p in PRODUCTS: _p['price'] = PRICE
 BY_SLUG = {p['slug']: p for p in PRODUCTS}
 def money(v): return f'${v:,.2f}'
